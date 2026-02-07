@@ -1,0 +1,33 @@
+/* X Tweet Filtre Paneli - Content Script Styles */
+
+article[data-testid="tweet"].xfilter-match {
+  position: relative;
+  outline: 2px solid #1d9bf0 !important;
+  outline-offset: -2px;
+  border-radius: 16px;
+  transition: opacity 0.3s ease, outline 0.3s ease;
+}
+
+article[data-testid="tweet"].xfilter-match::after {
+  content: "✓ Eşleşme";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #1d9bf0;
+  color: white;
+  z-index: 10;
+  pointer-events: none;
+}
+
+article[data-testid="tweet"].xfilter-dimmed {
+  opacity: 0.2 !important;
+  transition: opacity 0.3s ease;
+}
+
+article[data-testid="tweet"].xfilter-dimmed:hover {
+  opacity: 0.6 !important;
+}
