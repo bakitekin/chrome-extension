@@ -6,92 +6,90 @@
 
   const LOG = (...args) => console.log("[X-Filtre Panel]", ...args);
 
-  // ── Türkiye 81 İl Verileri (turkiyeapi.dev kaynaklı) ──
-  // Koordinatlar ve alan (km²) bilgisi API'den alınmıştır
-  // defaultRadius = Math.ceil(Math.sqrt(area / Math.PI)) — ilin alanını kapsayan yarıçap
+  // ── Türkiye 81 İl Geocode Verileri (Alfabetik) ──
   const LOCATIONS = {
-    turkey:         { lat: 39.0,      lng: 35.0,      name: "Tüm Türkiye",    defaultRadius: "800", area: 783562 },
-    adana:          { lat: 37.001667, lng: 35.328889, name: "Adana",           defaultRadius: "67",  area: 13844 },
-    adiyaman:       { lat: 37.764722, lng: 38.278611, name: "Adıyaman",        defaultRadius: "49",  area: 7337  },
-    afyonkarahisar: { lat: 38.750278, lng: 30.556667, name: "Afyonkarahisar",  defaultRadius: "67",  area: 14016 },
-    agri:           { lat: 39.719444, lng: 43.050556, name: "Ağrı",            defaultRadius: "60",  area: 11099 },
-    aksaray:        { lat: 38.36667,  lng: 34.03333,  name: "Aksaray",         defaultRadius: "50",  area: 7659  },
-    amasya:         { lat: 40.649722, lng: 35.835278, name: "Amasya",          defaultRadius: "43",  area: 5628  },
-    ankara:         { lat: 39.92077,  lng: 32.85411,  name: "Ankara",          defaultRadius: "91",  area: 25632 },
-    antalya:        { lat: 36.88414,  lng: 30.70563,  name: "Antalya",         defaultRadius: "81",  area: 20177 },
-    ardahan:        { lat: 41.10833,  lng: 42.7,      name: "Ardahan",         defaultRadius: "40",  area: 4934  },
-    artvin:         { lat: 41.18222,  lng: 41.81889,  name: "Artvin",          defaultRadius: "49",  area: 7393  },
-    aydin:          { lat: 37.84444,  lng: 27.84556,  name: "Aydın",           defaultRadius: "51",  area: 8116  },
-    balikesir:      { lat: 39.64861,  lng: 27.8825,   name: "Balıkesir",       defaultRadius: "69",  area: 14583 },
-    bartin:         { lat: 41.63333,  lng: 32.33333,  name: "Bartın",          defaultRadius: "28",  area: 2330  },
-    batman:         { lat: 37.88333,  lng: 41.13333,  name: "Batman",          defaultRadius: "38",  area: 4477  },
-    bayburt:        { lat: 40.25,     lng: 40.21667,  name: "Bayburt",         defaultRadius: "35",  area: 3746  },
-    bilecik:        { lat: 40.14556,  lng: 29.97917,  name: "Bilecik",         defaultRadius: "37",  area: 4179  },
-    bingol:         { lat: 38.885,    lng: 40.49861,  name: "Bingöl",          defaultRadius: "51",  area: 8004  },
-    bitlis:         { lat: 38.39528,  lng: 42.12361,  name: "Bitlis",          defaultRadius: "52",  area: 8294  },
-    bolu:           { lat: 40.73528,  lng: 31.60639,  name: "Bolu",            defaultRadius: "52",  area: 8313  },
-    burdur:         { lat: 37.72111,  lng: 30.29056,  name: "Burdur",          defaultRadius: "48",  area: 7175  },
-    bursa:          { lat: 40.18222,  lng: 29.06111,  name: "Bursa",           defaultRadius: "59",  area: 10813 },
-    canakkale:      { lat: 40.15556,  lng: 26.41444,  name: "Çanakkale",       defaultRadius: "56",  area: 9817  },
-    cankiri:        { lat: 40.6,      lng: 33.61667,  name: "Çankırı",         defaultRadius: "49",  area: 7542  },
-    corum:          { lat: 40.55056,  lng: 34.95556,  name: "Çorum",           defaultRadius: "63",  area: 12428 },
-    denizli:        { lat: 37.77639,  lng: 29.08611,  name: "Denizli",         defaultRadius: "63",  area: 12134 },
-    diyarbakir:     { lat: 37.91417,  lng: 40.23056,  name: "Diyarbakır",      defaultRadius: "70",  area: 15168 },
-    duzce:          { lat: 40.83333,  lng: 31.16667,  name: "Düzce",           defaultRadius: "29",  area: 2492  },
-    edirne:         { lat: 41.67083,  lng: 26.55556,  name: "Edirne",          defaultRadius: "45",  area: 6145  },
-    elazig:         { lat: 38.68056,  lng: 39.22639,  name: "Elazığ",          defaultRadius: "55",  area: 9383  },
-    erzincan:       { lat: 39.75,     lng: 39.5,      name: "Erzincan",        defaultRadius: "62",  area: 11815 },
-    erzurum:        { lat: 39.90861,  lng: 41.27694,  name: "Erzurum",         defaultRadius: "90",  area: 25006 },
-    eskisehir:      { lat: 39.77639,  lng: 30.52056,  name: "Eskişehir",       defaultRadius: "67",  area: 13960 },
-    gaziantep:      { lat: 37.06667,  lng: 37.38333,  name: "Gaziantep",       defaultRadius: "47",  area: 6803  },
-    giresun:        { lat: 40.91667,  lng: 38.4,      name: "Giresun",         defaultRadius: "48",  area: 7025  },
-    gumushane:      { lat: 40.45,     lng: 39.48333,  name: "Gümüşhane",       defaultRadius: "47",  area: 6668  },
-    hakkari:        { lat: 37.58333,  lng: 43.73333,  name: "Hakkari",         defaultRadius: "48",  area: 7095  },
-    hatay:          { lat: 36.2,      lng: 36.16667,  name: "Hatay",           defaultRadius: "42",  area: 5524  },
-    igdir:          { lat: 39.91667,  lng: 44.03333,  name: "Iğdır",           defaultRadius: "35",  area: 3664  },
-    isparta:        { lat: 37.76667,  lng: 30.55,     name: "Isparta",         defaultRadius: "54",  area: 8946  },
-    istanbul:       { lat: 41.01384,  lng: 28.94966,  name: "İstanbul",        defaultRadius: "42",  area: 5461  },
-    izmir:          { lat: 38.41885,  lng: 27.12872,  name: "İzmir",           defaultRadius: "62",  area: 11891 },
-    kahramanmaras:  { lat: 37.58333,  lng: 36.93333,  name: "Kahramanmaraş",   defaultRadius: "68",  area: 14520 },
-    karabuk:        { lat: 41.2,      lng: 32.63333,  name: "Karabük",         defaultRadius: "37",  area: 4142  },
-    karaman:        { lat: 37.18333,  lng: 33.21667,  name: "Karaman",         defaultRadius: "53",  area: 8678  },
-    kars:           { lat: 40.60833,  lng: 43.08333,  name: "Kars",            defaultRadius: "57",  area: 10193 },
-    kastamonu:      { lat: 41.38889,  lng: 33.78222,  name: "Kastamonu",       defaultRadius: "65",  area: 13064 },
-    kayseri:        { lat: 38.73222,  lng: 35.48528,  name: "Kayseri",         defaultRadius: "75",  area: 17170 },
-    kilis:          { lat: 36.71667,  lng: 37.11667,  name: "Kilis",           defaultRadius: "22",  area: 1412  },
-    kirikkale:      { lat: 39.85,     lng: 33.51667,  name: "Kırıkkale",       defaultRadius: "40",  area: 4791  },
-    kirklareli:     { lat: 41.73333,  lng: 27.21667,  name: "Kırklareli",      defaultRadius: "46",  area: 6459  },
-    kirsehir:       { lat: 39.14222,  lng: 34.17056,  name: "Kırşehir",        defaultRadius: "46",  area: 6584  },
-    kocaeli:        { lat: 40.76667,  lng: 29.91667,  name: "Kocaeli",         defaultRadius: "33",  area: 3397  },
-    konya:          { lat: 37.86667,  lng: 32.48333,  name: "Konya",           defaultRadius: "114", area: 40838 },
-    kutahya:        { lat: 39.41667,  lng: 29.98333,  name: "Kütahya",         defaultRadius: "61",  area: 11634 },
-    malatya:        { lat: 38.355,    lng: 38.305,    name: "Malatya",         defaultRadius: "63",  area: 12259 },
-    manisa:         { lat: 38.61361,  lng: 27.42694,  name: "Manisa",          defaultRadius: "66",  area: 13339 },
-    mardin:         { lat: 37.31111,  lng: 40.74361,  name: "Mardin",          defaultRadius: "53",  area: 8780  },
-    mersin:         { lat: 36.8,      lng: 34.63333,  name: "Mersin",          defaultRadius: "72",  area: 16010 },
-    mugla:          { lat: 37.21667,  lng: 28.36667,  name: "Muğla",           defaultRadius: "64",  area: 12654 },
-    mus:            { lat: 38.74444,  lng: 41.49611,  name: "Muş",             defaultRadius: "53",  area: 8650  },
-    nevsehir:       { lat: 38.62444,  lng: 34.72306,  name: "Nevşehir",        defaultRadius: "42",  area: 5485  },
-    nigde:          { lat: 37.96667,  lng: 34.68333,  name: "Niğde",           defaultRadius: "48",  area: 7234  },
-    ordu:           { lat: 40.98333,  lng: 37.88333,  name: "Ordu",            defaultRadius: "44",  area: 5861  },
-    osmaniye:       { lat: 37.06667,  lng: 36.25,     name: "Osmaniye",        defaultRadius: "33",  area: 3320  },
-    rize:           { lat: 41.02083,  lng: 40.52361,  name: "Rize",            defaultRadius: "35",  area: 3835  },
-    sakarya:        { lat: 40.76667,  lng: 30.41667,  name: "Sakarya",         defaultRadius: "40",  area: 4824  },
-    samsun:         { lat: 41.28639,  lng: 36.33139,  name: "Samsun",          defaultRadius: "56",  area: 9725  },
-    sanliurfa:      { lat: 37.15,     lng: 38.8,      name: "Şanlıurfa",       defaultRadius: "79",  area: 19242 },
-    siirt:          { lat: 37.94444,  lng: 41.93333,  name: "Siirt",           defaultRadius: "43",  area: 5717  },
-    sinop:          { lat: 42.02361,  lng: 35.15306,  name: "Sinop",           defaultRadius: "43",  area: 5717  },
-    sirnak:         { lat: 37.51667,  lng: 42.46667,  name: "Şırnak",          defaultRadius: "48",  area: 7078  },
-    sivas:          { lat: 39.74722,  lng: 37.0175,   name: "Sivas",           defaultRadius: "95",  area: 28164 },
-    tekirdag:       { lat: 40.98333,  lng: 27.51667,  name: "Tekirdağ",        defaultRadius: "45",  area: 6190  },
-    tokat:          { lat: 40.31667,  lng: 36.55,     name: "Tokat",           defaultRadius: "57",  area: 10042 },
-    trabzon:        { lat: 41.0,      lng: 39.73333,  name: "Trabzon",         defaultRadius: "39",  area: 4628  },
-    tunceli:        { lat: 39.11667,  lng: 39.53333,  name: "Tunceli",         defaultRadius: "50",  area: 7582  },
-    usak:           { lat: 38.68333,  lng: 29.41667,  name: "Uşak",            defaultRadius: "43",  area: 5555  },
-    van:            { lat: 38.5,      lng: 43.4,      name: "Van",             defaultRadius: "82",  area: 20921 },
-    yalova:         { lat: 40.65,     lng: 29.26667,  name: "Yalova",          defaultRadius: "16",  area: 798   },
-    yozgat:         { lat: 39.81667,  lng: 34.81667,  name: "Yozgat",          defaultRadius: "66",  area: 13690 },
-    zonguldak:      { lat: 41.45,     lng: 31.8,      name: "Zonguldak",       defaultRadius: "33",  area: 3342  },
+    turkey:         { lat: 39.0,    lng: 35.0,    name: "Tüm Türkiye",    defaultRadius: "800" },
+    adana:          { lat: 37.0000, lng: 35.3213, name: "Adana",           defaultRadius: "50"  },
+    adiyaman:       { lat: 37.7641, lng: 38.2762, name: "Adıyaman",        defaultRadius: "50"  },
+    afyonkarahisar: { lat: 38.7636, lng: 30.5406, name: "Afyonkarahisar",  defaultRadius: "50"  },
+    agri:           { lat: 39.7191, lng: 43.0503, name: "Ağrı",            defaultRadius: "50"  },
+    aksaray:        { lat: 38.3687, lng: 34.0370, name: "Aksaray",         defaultRadius: "50"  },
+    amasya:         { lat: 40.6499, lng: 35.8353, name: "Amasya",          defaultRadius: "50"  },
+    ankara:         { lat: 39.9208, lng: 32.8541, name: "Ankara",          defaultRadius: "100" },
+    antalya:        { lat: 36.8841, lng: 30.7056, name: "Antalya",         defaultRadius: "100" },
+    ardahan:        { lat: 41.1105, lng: 42.7022, name: "Ardahan",         defaultRadius: "50"  },
+    artvin:         { lat: 41.1828, lng: 41.8183, name: "Artvin",          defaultRadius: "50"  },
+    aydin:          { lat: 37.8443, lng: 27.8458, name: "Aydın",           defaultRadius: "50"  },
+    balikesir:      { lat: 39.6484, lng: 27.8826, name: "Balıkesir",       defaultRadius: "50"  },
+    bartin:         { lat: 41.6344, lng: 32.3374, name: "Bartın",          defaultRadius: "50"  },
+    batman:         { lat: 37.8812, lng: 41.1351, name: "Batman",          defaultRadius: "50"  },
+    bayburt:        { lat: 40.2552, lng: 40.2249, name: "Bayburt",         defaultRadius: "50"  },
+    bilecik:        { lat: 40.1426, lng: 29.9793, name: "Bilecik",         defaultRadius: "50"  },
+    bingol:         { lat: 38.8843, lng: 40.4962, name: "Bingöl",          defaultRadius: "50"  },
+    bitlis:         { lat: 38.4006, lng: 42.1098, name: "Bitlis",          defaultRadius: "50"  },
+    bolu:           { lat: 40.7325, lng: 31.6082, name: "Bolu",            defaultRadius: "50"  },
+    burdur:         { lat: 37.7186, lng: 30.2833, name: "Burdur",          defaultRadius: "50"  },
+    bursa:          { lat: 40.1826, lng: 29.0669, name: "Bursa",           defaultRadius: "50"  },
+    canakkale:      { lat: 40.1553, lng: 26.4142, name: "Çanakkale",       defaultRadius: "50"  },
+    cankiri:        { lat: 40.6002, lng: 33.6164, name: "Çankırı",         defaultRadius: "50"  },
+    corum:          { lat: 40.5506, lng: 34.9556, name: "Çorum",           defaultRadius: "50"  },
+    denizli:        { lat: 37.7765, lng: 29.0864, name: "Denizli",         defaultRadius: "50"  },
+    diyarbakir:     { lat: 37.9144, lng: 40.2306, name: "Diyarbakır",      defaultRadius: "100" },
+    duzce:          { lat: 40.8399, lng: 31.1625, name: "Düzce",           defaultRadius: "50"  },
+    edirne:         { lat: 41.6736, lng: 26.5586, name: "Edirne",          defaultRadius: "50"  },
+    elazig:         { lat: 38.6810, lng: 39.2264, name: "Elazığ",          defaultRadius: "50"  },
+    erzincan:       { lat: 39.7500, lng: 39.5000, name: "Erzincan",        defaultRadius: "50"  },
+    erzurum:        { lat: 39.9000, lng: 41.2700, name: "Erzurum",         defaultRadius: "100" },
+    eskisehir:      { lat: 39.7767, lng: 30.5206, name: "Eskişehir",       defaultRadius: "50"  },
+    gaziantep:      { lat: 37.0662, lng: 37.3833, name: "Gaziantep",       defaultRadius: "50"  },
+    giresun:        { lat: 40.9128, lng: 38.3895, name: "Giresun",         defaultRadius: "50"  },
+    gumushane:      { lat: 40.4603, lng: 39.4814, name: "Gümüşhane",       defaultRadius: "50"  },
+    hakkari:        { lat: 37.5833, lng: 43.7333, name: "Hakkari",         defaultRadius: "50"  },
+    hatay:          { lat: 36.4018, lng: 36.3498, name: "Hatay",           defaultRadius: "50"  },
+    igdir:          { lat: 39.9167, lng: 44.0333, name: "Iğdır",           defaultRadius: "50"  },
+    isparta:        { lat: 37.7648, lng: 30.5566, name: "Isparta",         defaultRadius: "50"  },
+    istanbul:       { lat: 41.0082, lng: 28.9784, name: "İstanbul",        defaultRadius: "100" },
+    izmir:          { lat: 38.4189, lng: 27.1287, name: "İzmir",           defaultRadius: "100" },
+    kahramanmaras:  { lat: 37.5833, lng: 36.9333, name: "Kahramanmaraş",   defaultRadius: "50"  },
+    karabuk:        { lat: 41.2061, lng: 32.6204, name: "Karabük",         defaultRadius: "50"  },
+    karaman:        { lat: 37.1819, lng: 33.2158, name: "Karaman",         defaultRadius: "50"  },
+    kars:           { lat: 40.6167, lng: 43.1000, name: "Kars",            defaultRadius: "50"  },
+    kastamonu:      { lat: 41.3765, lng: 33.7765, name: "Kastamonu",       defaultRadius: "50"  },
+    kayseri:        { lat: 38.7316, lng: 35.4787, name: "Kayseri",         defaultRadius: "50"  },
+    kilis:          { lat: 36.7164, lng: 37.1156, name: "Kilis",           defaultRadius: "50"  },
+    kirikkale:      { lat: 39.8468, lng: 33.5153, name: "Kırıkkale",       defaultRadius: "50"  },
+    kirklareli:     { lat: 41.7333, lng: 27.2167, name: "Kırklareli",      defaultRadius: "50"  },
+    kirsehir:       { lat: 39.1425, lng: 34.1709, name: "Kırşehir",        defaultRadius: "50"  },
+    kocaeli:        { lat: 40.8533, lng: 29.8815, name: "Kocaeli",         defaultRadius: "50"  },
+    konya:          { lat: 37.8667, lng: 32.4833, name: "Konya",           defaultRadius: "100" },
+    kutahya:        { lat: 39.4167, lng: 29.9833, name: "Kütahya",         defaultRadius: "50"  },
+    malatya:        { lat: 38.3554, lng: 38.3335, name: "Malatya",         defaultRadius: "50"  },
+    manisa:         { lat: 38.6191, lng: 27.4289, name: "Manisa",          defaultRadius: "50"  },
+    mardin:         { lat: 37.3122, lng: 40.7356, name: "Mardin",          defaultRadius: "50"  },
+    mersin:         { lat: 36.8000, lng: 34.6333, name: "Mersin",          defaultRadius: "50"  },
+    mugla:          { lat: 37.2153, lng: 28.3636, name: "Muğla",           defaultRadius: "50"  },
+    mus:            { lat: 38.7333, lng: 41.4911, name: "Muş",             defaultRadius: "50"  },
+    nevsehir:       { lat: 38.6264, lng: 34.7139, name: "Nevşehir",        defaultRadius: "50"  },
+    nigde:          { lat: 37.9667, lng: 34.6833, name: "Niğde",           defaultRadius: "50"  },
+    ordu:           { lat: 40.9833, lng: 37.8833, name: "Ordu",            defaultRadius: "50"  },
+    osmaniye:       { lat: 37.0681, lng: 36.2616, name: "Osmaniye",        defaultRadius: "50"  },
+    rize:           { lat: 41.0208, lng: 40.5219, name: "Rize",            defaultRadius: "50"  },
+    sakarya:        { lat: 40.7833, lng: 30.4000, name: "Sakarya",         defaultRadius: "50"  },
+    samsun:         { lat: 41.2928, lng: 36.3314, name: "Samsun",          defaultRadius: "50"  },
+    sanliurfa:      { lat: 37.1583, lng: 38.7917, name: "Şanlıurfa",       defaultRadius: "50"  },
+    siirt:          { lat: 37.9333, lng: 41.9500, name: "Siirt",           defaultRadius: "50"  },
+    sinop:          { lat: 42.0267, lng: 35.1506, name: "Sinop",           defaultRadius: "50"  },
+    sirnak:         { lat: 37.5167, lng: 42.4500, name: "Şırnak",          defaultRadius: "50"  },
+    sivas:          { lat: 39.7500, lng: 37.0167, name: "Sivas",           defaultRadius: "50"  },
+    tekirdag:       { lat: 40.9833, lng: 27.5167, name: "Tekirdağ",        defaultRadius: "50"  },
+    tokat:          { lat: 40.3167, lng: 36.5500, name: "Tokat",           defaultRadius: "50"  },
+    trabzon:        { lat: 41.0015, lng: 39.7178, name: "Trabzon",         defaultRadius: "50"  },
+    tunceli:        { lat: 39.1000, lng: 39.5333, name: "Tunceli",         defaultRadius: "50"  },
+    usak:           { lat: 38.6823, lng: 29.4082, name: "Uşak",            defaultRadius: "50"  },
+    van:            { lat: 38.4942, lng: 43.3800, name: "Van",             defaultRadius: "50"  },
+    yalova:         { lat: 40.6500, lng: 29.2667, name: "Yalova",          defaultRadius: "50"  },
+    yozgat:         { lat: 39.8200, lng: 34.8044, name: "Yozgat",          defaultRadius: "50"  },
+    zonguldak:      { lat: 41.4564, lng: 31.7987, name: "Zonguldak",       defaultRadius: "50"  },
     none:           null,
   };
 
@@ -99,18 +97,8 @@
   let keywords = [];
   let allTweets = [];
   let filteredTweets = [];
-  let displayTweets = [];
   let isDark = false;
   let lastSearchUrl = "";
-  let viewMode = "grid";   // "grid" | "list"
-  let gridCols = 3;        // 1 | 2 | 3 | auto(4-6)
-  let autoGridMode = false; // true when "4+" is selected
-  let gridResizeObserver = null;
-  let activeViewFilter = "all"; // "all" | "media" | "verified" | "high-engagement"
-
-  // Engagement thresholds for badges
-  const VIRAL_THRESHOLD = 1000;   // likes + retweets
-  const POPULAR_THRESHOLD = 300;
 
   // ── DOM Elements ──
   const $ = (sel) => document.querySelector(sel);
@@ -124,20 +112,19 @@
   const btnScan = $("#btnScan");
   const btnLoadMore = $("#btnLoadMore");
   const btnTheme = $("#btnTheme");
+  const btnExport = $("#btnExport");
   const sortBy = $("#sortBy");
   const searchType = $("#searchType");
   const locationSearch = $("#locationSearch");
   const locationSelect = $("#locationSelect");
+  const radiusSelect = $("#radiusSelect");
   const locationInfo = $("#locationInfo");
   const tweetList = $("#tweetList");
   const emptyState = $("#emptyState");
+  const exportSection = $("#exportSection");
   const statTotal = $("#statTotal");
   const statMatch = $("#statMatch");
   const statRate = $("#statRate");
-  const resultsCount = $("#resultsCount");
-  const viewFilterTabs = $("#viewFilterTabs");
-  const viewModeToggle = $("#viewModeToggle");
-  const colCountToggle = $("#colCountToggle");
 
   // ── Init ──
   function init() {
@@ -176,15 +163,12 @@
 
     let query = queryParts.join(" OR ");
 
-    // Konum filtresi — filter:replies + geocode kombinasyonu
-    // Koordinatlar 4 ondalık, şehir yarıçapı 100km (X'te en doğru sonucu veren format)
+    // Konum filtresi
     const locKey = locationSelect.value;
     const loc = LOCATIONS[locKey];
     if (loc) {
-      const lat = loc.lat.toFixed(4);
-      const lng = loc.lng.toFixed(4);
-      const radius = locKey === "turkey" ? loc.defaultRadius : "100";
-      query += ` filter:replies geocode:${lat},${lng},${radius}KM`;
+      const radius = locKey === "turkey" ? loc.defaultRadius : radiusSelect.value;
+      query += ` geocode:${loc.lat},${loc.lng},${radius}km`;
     }
 
     // Arama tipi
@@ -225,7 +209,6 @@
     // Mevcut tweetleri temizle (yeni arama)
     allTweets = [];
     filteredTweets = [];
-    displayTweets = [];
     updateStats();
     renderTweets();
 
@@ -250,16 +233,12 @@
   function loadState() {
     return new Promise((resolve) => {
       if (chrome && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.get(["xfilter_keywords", "xfilter_theme", "xfilter_location"], (data) => {
-          if (chrome.runtime.lastError) {
-            LOG("Storage okuma hatası:", chrome.runtime.lastError.message);
-            resolve();
-            return;
-          }
+        chrome.storage.local.get(["xfilter_keywords", "xfilter_theme", "xfilter_location", "xfilter_radius"], (data) => {
           try {
             if (data.xfilter_keywords) keywords = JSON.parse(data.xfilter_keywords);
             isDark = data.xfilter_theme === "dark";
             if (data.xfilter_location && locationSelect) locationSelect.value = data.xfilter_location;
+            if (data.xfilter_radius && radiusSelect) radiusSelect.value = data.xfilter_radius;
           } catch (e) {
             LOG("State yükleme hatası:", e);
           }
@@ -273,6 +252,8 @@
           isDark = localStorage.getItem("xfilter_theme") === "dark";
           const savedLoc = localStorage.getItem("xfilter_location");
           if (savedLoc && locationSelect) locationSelect.value = savedLoc;
+          const savedRadius = localStorage.getItem("xfilter_radius");
+          if (savedRadius && radiusSelect) radiusSelect.value = savedRadius;
         } catch {}
         resolve();
       }
@@ -282,9 +263,7 @@
   function saveKeywords() {
     const val = JSON.stringify(keywords);
     if (chrome && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.set({ xfilter_keywords: val }, () => {
-        if (chrome.runtime.lastError) LOG("Storage yazma hatası:", chrome.runtime.lastError.message);
-      });
+      chrome.storage.local.set({ xfilter_keywords: val });
     }
     try { localStorage.setItem("xfilter_keywords", val); } catch {}
   }
@@ -292,9 +271,7 @@
   function saveTheme() {
     const val = isDark ? "dark" : "light";
     if (chrome && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.set({ xfilter_theme: val }, () => {
-        if (chrome.runtime.lastError) LOG("Storage yazma hatası:", chrome.runtime.lastError.message);
-      });
+      chrome.storage.local.set({ xfilter_theme: val });
     }
     try { localStorage.setItem("xfilter_theme", val); } catch {}
   }
@@ -303,12 +280,12 @@
     if (chrome && chrome.storage && chrome.storage.local) {
       chrome.storage.local.set({
         xfilter_location: locationSelect.value,
-      }, () => {
-        if (chrome.runtime.lastError) LOG("Storage yazma hatası:", chrome.runtime.lastError.message);
+        xfilter_radius: radiusSelect.value,
       });
     }
     try {
       localStorage.setItem("xfilter_location", locationSelect.value);
+      localStorage.setItem("xfilter_radius", radiusSelect.value);
     } catch {}
   }
 
@@ -319,15 +296,15 @@
 
   // ── Location Info ──
   function updateLocationInfo() {
-    if (!locationInfo) return;
     const locKey = locationSelect.value;
     const loc = LOCATIONS[locKey];
     if (!loc) {
-      locationInfo.textContent = "";
-    } else if (locKey === "turkey") {
-      locationInfo.textContent = "";
+      locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Konum filtresi devre dışı`;
+      radiusSelect.style.display = "none";
     } else {
-      locationInfo.textContent = "";
+      const r = locKey === "turkey" ? loc.defaultRadius : radiusSelect.value;
+      locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> ${loc.name} - geocode:${loc.lat},${loc.lng},${r}km`;
+      radiusSelect.style.display = locKey === "turkey" ? "none" : "";
     }
   }
 
@@ -391,6 +368,7 @@
       saveTheme();
     });
 
+    btnExport.addEventListener("click", exportTweets);
     sortBy.addEventListener("change", () => filterAndRender());
 
     searchType.addEventListener("change", () => {
@@ -404,6 +382,11 @@
       saveLocation();
       locationSearch.value = "";
       filterLocationOptions("");
+    });
+
+    radiusSelect.addEventListener("change", () => {
+      updateLocationInfo();
+      saveLocation();
     });
 
     // İl arama filtresi
@@ -434,60 +417,6 @@
       });
     });
 
-    // ── View Controls ──
-    // Filter tabs
-    viewFilterTabs.querySelectorAll(".view-filter-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        viewFilterTabs.querySelectorAll(".view-filter-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeViewFilter = tab.dataset.filter;
-        applyViewFilter();
-      });
-    });
-
-    // View mode toggle (grid / list)
-    viewModeToggle.querySelectorAll(".view-mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        viewModeToggle.querySelectorAll(".view-mode-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        viewMode = btn.dataset.mode;
-        applyViewMode();
-      });
-    });
-
-    // Column count toggle
-    colCountToggle.querySelectorAll(".col-count-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        colCountToggle.querySelectorAll(".col-count-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        if (btn.dataset.cols === "auto") {
-          autoGridMode = true;
-          startAutoGridResize();
-        } else {
-          autoGridMode = false;
-          stopAutoGridResize();
-          gridCols = parseInt(btn.dataset.cols, 10);
-          applyGridCols();
-        }
-      });
-    });
-
-    // Tweet ID kopyalama (event delegation)
-    tweetList.addEventListener("click", (e) => {
-      const idBadge = e.target.closest(".tweet-id-badge");
-      if (idBadge) {
-        const id = idBadge.dataset.copyId;
-        if (id) {
-          navigator.clipboard.writeText(id).then(() => {
-            idBadge.classList.add("copied");
-            setTimeout(() => idBadge.classList.remove("copied"), 1200);
-            showToast(`ID kopyalandı: ${id}`, "success");
-          });
-        }
-      }
-    });
-
     // Şablon butonları
     $$(".template-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -514,13 +443,11 @@
     keywords = [];
     allTweets = [];
     filteredTweets = [];
-    displayTweets = [];
     lastSearchUrl = "";
     saveKeywords();
     keywordInput.value = "";
     renderKeywordTags();
     updateStats();
-    updateResultsCount();
     renderTweets();
     showToast("Temizlendi", "info");
   }
@@ -641,108 +568,8 @@
       filteredTweets.sort((a, b) => parseCount(b.retweets) - parseCount(a.retweets));
     }
 
-    // "En Çok Görüntülenen" sort
-    if (sort === "views") {
-      filteredTweets.sort((a, b) => parseCount(b.views) - parseCount(a.views));
-    }
-
     updateStats();
-    applyViewFilter();
-  }
-
-  // ── View Mode Helpers ──
-  function applyViewMode() {
-    if (viewMode === "list") {
-      stopAutoGridResize();
-      tweetList.classList.remove("tweet-grid", "cols-1", "cols-2", "cols-3", "cols-4", "cols-5", "cols-6");
-      tweetList.classList.add("tweet-list-mode");
-      colCountToggle.style.opacity = "0.4";
-      colCountToggle.style.pointerEvents = "none";
-    } else {
-      tweetList.classList.remove("tweet-list-mode");
-      tweetList.classList.add("tweet-grid");
-      if (autoGridMode) {
-        startAutoGridResize();
-      } else {
-        applyGridCols();
-      }
-      colCountToggle.style.opacity = "";
-      colCountToggle.style.pointerEvents = "";
-    }
-  }
-
-  function applyGridCols() {
-    tweetList.classList.remove("cols-1", "cols-2", "cols-3", "cols-4", "cols-5", "cols-6");
-    if (viewMode === "grid") {
-      if (autoGridMode) {
-        const cols = calcAutoCols();
-        gridCols = cols;
-        tweetList.classList.add(`cols-${cols}`);
-      } else {
-        tweetList.classList.add(`cols-${gridCols}`);
-      }
-    }
-  }
-
-  function calcAutoCols() {
-    const w = tweetList.offsetWidth || 400;
-    if (w >= 700) return 6;
-    return 5;
-  }
-
-  function startAutoGridResize() {
-    stopAutoGridResize();
-    applyGridCols();
-    gridResizeObserver = new ResizeObserver(() => {
-      if (autoGridMode && viewMode === "grid") {
-        const newCols = calcAutoCols();
-        if (newCols !== gridCols) {
-          gridCols = newCols;
-          tweetList.classList.remove("cols-1", "cols-2", "cols-3", "cols-4", "cols-5", "cols-6");
-          tweetList.classList.add(`cols-${newCols}`);
-        }
-      }
-    });
-    gridResizeObserver.observe(tweetList);
-  }
-
-  function stopAutoGridResize() {
-    if (gridResizeObserver) {
-      gridResizeObserver.disconnect();
-      gridResizeObserver = null;
-    }
-  }
-
-  function applyViewFilter() {
-    if (activeViewFilter === "all") {
-      displayTweets = [...filteredTweets];
-    } else if (activeViewFilter === "media") {
-      displayTweets = filteredTweets.filter((t) => t.hasImages || t.hasVideo);
-    } else if (activeViewFilter === "verified") {
-      displayTweets = filteredTweets.filter((t) => t.isVerified);
-    } else if (activeViewFilter === "high-engagement") {
-      displayTweets = filteredTweets.filter((t) => {
-        const engagement = parseCount(t.likes) + parseCount(t.retweets);
-        return engagement >= POPULAR_THRESHOLD;
-      });
-    }
-    updateResultsCount();
     renderTweets();
-  }
-
-  function getEngagementLevel(tweet) {
-    const likes = parseCount(tweet.likes);
-    const retweets = parseCount(tweet.retweets);
-    const total = likes + retweets;
-    if (total >= VIRAL_THRESHOLD) return "viral";
-    if (total >= POPULAR_THRESHOLD) return "popular";
-    return null;
-  }
-
-  function updateResultsCount() {
-    if (resultsCount) {
-      resultsCount.textContent = `${displayTweets.length} sonuç`;
-    }
   }
 
   function parseCount(str) {
@@ -768,11 +595,12 @@
     statMatch.textContent = matched;
     statRate.textContent = rate + "%";
 
+    exportSection.style.display = filteredTweets.length > 0 ? "" : "none";
   }
 
   // ── Render Tweets ──
   function renderTweets() {
-    if (displayTweets.length === 0) {
+    if (filteredTweets.length === 0) {
       tweetList.innerHTML = "";
       emptyState.style.display = "";
       return;
@@ -780,10 +608,7 @@
 
     emptyState.style.display = "none";
 
-    // Apply view mode classes
-    applyViewMode();
-
-    tweetList.innerHTML = displayTweets
+    tweetList.innerHTML = filteredTweets
       .map((tweet) => buildTweetCard(tweet))
       .join("");
 
@@ -800,7 +625,7 @@
         extLink.addEventListener("click", (e) => {
           e.stopPropagation();
           const url = extLink.dataset.url;
-          if (url) chrome.tabs.create({ url }).catch(() => {});
+          if (url) chrome.tabs.create({ url });
         });
       }
 
@@ -989,21 +814,11 @@
 
     const highlightedText = highlightKeywords(tweet.text);
 
+    const mediaBadges = [];
+    if (tweet.hasImages) mediaBadges.push('<span class="tweet-media-badge badge-image">Resim</span>');
+    if (tweet.hasVideo) mediaBadges.push('<span class="tweet-media-badge badge-video">Video</span>');
+
     const images = buildImageGrid(tweet.images);
-
-    // Engagement level detection
-    const engLevel = getEngagementLevel(tweet);
-    const cardClass = engLevel === "viral" ? "is-viral" : engLevel === "popular" ? "is-popular" : "";
-
-    // Build badge row (viral/popular + media)
-    const badges = [];
-    if (engLevel === "viral") {
-      badges.push('<span class="tweet-viral-badge badge-viral"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Viral</span>');
-    } else if (engLevel === "popular") {
-      badges.push('<span class="tweet-viral-badge badge-popular"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Popüler</span>');
-    }
-    if (tweet.hasImages) badges.push('<span class="tweet-media-badge badge-image">Resim</span>');
-    if (tweet.hasVideo) badges.push('<span class="tweet-media-badge badge-video">Video</span>');
 
     const matchCount =
       keywords.length > 0
@@ -1016,9 +831,7 @@
         : "";
 
     return `
-      <div class="tweet-card ${cardClass}" data-tweet-id="${escapeHtml(tweet.id)}">
-        ${tweet.id ? `<span class="tweet-id-badge" data-copy-id="${escapeHtml(tweet.id)}" title="ID Kopyala: ${escapeHtml(tweet.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>${escapeHtml(tweet.id)}</span>` : ""}
-        ${badges.length > 0 ? `<div class="tweet-badge-row">${badges.join("")}</div>` : ""}
+      <div class="tweet-card" data-tweet-id="${escapeHtml(tweet.id)}">
         <div class="tweet-header">
           ${avatar}
           <div class="tweet-user-info">
@@ -1031,30 +844,28 @@
           <span class="tweet-time">${escapeHtml(tweet.timeText || "")}</span>
           ${matchBadge}
         </div>
+        ${mediaBadges.length > 0 ? `<div>${mediaBadges.join("")}</div>` : ""}
         <div class="tweet-text">${highlightedText}</div>
         ${images}
-        <div class="tweet-stats-enhanced">
-          <div class="tweet-stat-item stat-replies">
+        <div class="tweet-stats">
+          <span class="tweet-stat replies">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>${escapeHtml(tweet.replies || "0")}</span>
-          </div>
-          <div class="tweet-stat-item stat-retweets">
+            ${escapeHtml(tweet.replies || "0")}
+          </span>
+          <span class="tweet-stat retweets">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-            <span>${escapeHtml(tweet.retweets || "0")}</span>
-          </div>
-          <div class="tweet-stat-item stat-likes">
+            ${escapeHtml(tweet.retweets || "0")}
+          </span>
+          <span class="tweet-stat likes">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            <span>${escapeHtml(tweet.likes || "0")}</span>
+            ${escapeHtml(tweet.likes || "0")}
+          </span>
+          ${tweet.views ? `<span class="tweet-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>${escapeHtml(tweet.views)}</span>` : ""}
+          <div class="tweet-action-btns">
+            ${tweet.tweetUrl ? `<button class="tweet-action-btn tweet-copy-url" data-url="${escapeHtml(tweet.tweetUrl)}" title="URL Kopyala"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>` : ""}
+            <button class="tweet-action-btn tweet-screenshot" data-tweet-id="${escapeHtml(tweet.id)}" title="Ekran Görüntüsü Al"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            ${tweet.tweetUrl ? `<button class="tweet-action-btn tweet-ext-link" data-url="${escapeHtml(tweet.tweetUrl)}" title="X'de Aç"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></button>` : ""}
           </div>
-          <div class="tweet-stat-item stat-views">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>${escapeHtml(tweet.views || "0")}</span>
-          </div>
-        </div>
-        <div class="tweet-action-btns">
-          ${tweet.tweetUrl ? `<button class="tweet-action-btn tweet-copy-url" data-url="${escapeHtml(tweet.tweetUrl)}" title="URL Kopyala"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>` : ""}
-          <button class="tweet-action-btn tweet-screenshot" data-tweet-id="${escapeHtml(tweet.id)}" title="Ekran Görüntüsü Al"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
-          ${tweet.tweetUrl ? `<button class="tweet-action-btn tweet-ext-link" data-url="${escapeHtml(tweet.tweetUrl)}" title="X'de Aç"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></button>` : ""}
         </div>
       </div>
     `;
@@ -1072,6 +883,46 @@
     });
 
     return html;
+  }
+
+  // ── Export ──
+  function exportTweets() {
+    if (filteredTweets.length === 0) return;
+
+    const locKey = locationSelect.value;
+    const loc = LOCATIONS[locKey];
+
+    const data = {
+      exportDate: new Date().toISOString(),
+      keywords,
+      location: loc ? loc.name : "Yok",
+      searchUrl: lastSearchUrl,
+      totalTweets: allTweets.length,
+      tweets: filteredTweets.map((t) => ({
+        id: t.id,
+        text: t.text,
+        username: t.username,
+        displayName: t.displayName,
+        tweetUrl: t.tweetUrl,
+        timestamp: t.timestamp,
+        replies: t.replies,
+        retweets: t.retweets,
+        likes: t.likes,
+        views: t.views,
+        hasImages: t.hasImages,
+        hasVideo: t.hasVideo,
+        isVerified: t.isVerified,
+      })),
+    };
+
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `x-turkiye-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`${filteredTweets.length} tweet dışa aktarıldı`, "success");
   }
 
   // ── Toast ──

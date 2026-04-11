@@ -33,174 +33,172 @@
       </div>
     </header>
 
-    <!-- Keywords + Templates Side-by-Side -->
-    <section class="section keywords-templates-section">
-      <div class="kw-tmpl-row">
-        <!-- SOL: Anahtar Kelimeler -->
-        <div class="kw-tmpl-col kw-col">
-          <div class="section-header">
-            <div class="section-icon keyword-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
-              </svg>
-            </div>
-            <h2 class="section-title">Anahtar Kelimeler</h2>
-            <span id="keywordCount" class="counter">0</span>
-          </div>
-          <textarea
-            id="keywordInput"
-            class="keyword-textarea"
-            placeholder="Anahtar kelimeleri virgül veya yeni satır ile ayırarak girin&#10;&#10;Örnek: deprem, sel, yangın"
-            rows="4"
-          ></textarea>
-          <div id="keywordTags" class="keyword-tags"></div>
+    <!-- Keywords Section -->
+    <section class="section keywords-section">
+      <div class="section-header">
+        <div class="section-icon keyword-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+          </svg>
+        </div>
+        <h2 class="section-title">Anahtar Kelimeler</h2>
+        <span id="keywordCount" class="counter">0</span>
+      </div>
+
+      <textarea
+        id="keywordInput"
+        class="keyword-textarea"
+        placeholder="Anahtar kelimeleri virgül veya yeni satır ile ayırarak girin (50-100 kelime)&#10;&#10;Örnek: deprem, sel, yangın, kaza, trafik, son dakika"
+        rows="5"
+      ></textarea>
+
+      <!-- Active keywords tags -->
+      <div id="keywordTags" class="keyword-tags"></div>
+
+      <!-- Siber Suç Tespit Şablonları -->
+      <div class="templates">
+        <div class="templates-header">
+          <p class="templates-label">Siber Suç Tespit Şablonları</p>
+          <span class="templates-badge">80 Şablon</span>
         </div>
 
-        <!-- SAĞ: Siber Suç Tespit Şablonları -->
-        <div class="kw-tmpl-col tmpl-col">
-          <div class="templates">
-            <div class="templates-header">
-              <p class="templates-label">Siber Suç Tespit Şablonları</p>
-              <span class="templates-badge">80 Şablon</span>
-            </div>
-            <div class="template-categories" id="templateCategories">
-              <button class="template-cat-btn active" data-cat="fraud">Dolandırıcılık</button>
-              <button class="template-cat-btn" data-cat="cyber">Siber Saldırı</button>
-              <button class="template-cat-btn" data-cat="identity">Kimlik/Veri</button>
-              <button class="template-cat-btn" data-cat="social">Sosyal Medya</button>
-              <button class="template-cat-btn" data-cat="financial">Finansal</button>
-              <button class="template-cat-btn" data-cat="darkweb">Uyuşturucu/Kaçak</button>
-              <button class="template-cat-btn" data-cat="weapons">Silah Kaçak.</button>
-              <button class="template-cat-btn" data-cat="obscenity">Müstehcenlik</button>
-              <button class="template-cat-btn" data-cat="terror">Terör</button>
-              <button class="template-cat-btn" data-cat="child">Çocuk Güv.</button>
-              <button class="template-cat-btn" data-cat="evidence">Delil/OSINT</button>
-            </div>
+        <!-- Kategori Seçici -->
+        <div class="template-categories" id="templateCategories">
+          <button class="template-cat-btn active" data-cat="fraud">Dolandırıcılık</button>
+          <button class="template-cat-btn" data-cat="cyber">Siber Saldırı</button>
+          <button class="template-cat-btn" data-cat="identity">Kimlik/Veri</button>
+          <button class="template-cat-btn" data-cat="social">Sosyal Medya</button>
+          <button class="template-cat-btn" data-cat="financial">Finansal</button>
+          <button class="template-cat-btn" data-cat="darkweb">Uyuşturucu/Kaçak</button>
+          <button class="template-cat-btn" data-cat="weapons">Silah Kaçak.</button>
+          <button class="template-cat-btn" data-cat="obscenity">Müstehcenlik</button>
+          <button class="template-cat-btn" data-cat="terror">Terör</button>
+          <button class="template-cat-btn" data-cat="child">Çocuk Güv.</button>
+          <button class="template-cat-btn" data-cat="evidence">Delil/OSINT</button>
+        </div>
 
-            <!-- Dolandırıcılık & Sahtecilik -->
-            <div class="templates-grid template-group" data-cat="fraud">
-              <button class="template-btn" data-keywords="tıkla kazan,hediye kazandınız,hesabınız askıya alındı,şifrenizi güncelleyin,son 24 saat,linke tıkla,giriş yap,doğrulama kodu" title="Sahte link/site ile bilgi toplama">Oltalama (Phishing)</button>
-              <button class="template-btn" data-keywords="bu coin uçacak,100x garanti,erken giren kazanır,pump geliyor,airdrop,dm gel,sinyal grubu,token satışı,ön satış" title="Kripto dolandırıcılık jargonu">Kripto Tuzağı</button>
-              <button class="template-btn" data-keywords="hesap satılık,takipçili hesap,onaylı hesap,ucuza bırakırım,acil satılık,tiktok hesap,insta hesap" title="Hesap ticareti ilanları">Hesap Satışı</button>
-              <button class="template-btn" data-keywords="papara at,havale yap,komisyonsuz,günlük gelir,kolay para,ek gelir,evden para kazan,günde 500" title="Sahte iş/gelir vaatleri">Kolay Para Tuzağı</button>
-              <button class="template-btn" data-keywords="kapıda ödeme yok,son 3 adet,stoklar tükeniyor,yarı fiyatına,elden teslim,sipariş ver dm,indirimli satış" title="Sahte satış ilanları">Sahte Satış İlanı</button>
-              <button class="template-btn" data-keywords="savcılıktan arıyoruz,hesabınız bloke,EFT yapın,masraf ödeyin,kargo ücreti,gümrük vergisi,ceza kesildi" title="Telefon/mesaj dolandırıcılığı">Telefon/SMS Tuzağı</button>
-              <button class="template-btn" data-keywords="garantili kazanç,günlük %5,referans kazan,pasif gelir,risk yok,yatırım fırsatı,forex sinyal,robot trader" title="Sahte yatırım vaatleri">Sahte Yatırım</button>
-              <button class="template-btn" data-keywords="sana hediye gönderdim,gümrükte kaldı,Western Union,MoneyGram,kargo bedeli,vize için para,askerdeyim yardım" title="Duygusal manipülasyon">Aşk Tuzağı</button>
-            </div>
+        <!-- Dolandırıcılık & Sahtecilik -->
+        <div class="templates-grid template-group" data-cat="fraud">
+          <button class="template-btn" data-keywords="tıkla kazan,hediye kazandınız,hesabınız askıya alındı,şifrenizi güncelleyin,son 24 saat,linke tıkla,giriş yap,doğrulama kodu" title="Sahte link/site ile bilgi toplama">Oltalama (Phishing)</button>
+          <button class="template-btn" data-keywords="bu coin uçacak,100x garanti,erken giren kazanır,pump geliyor,airdrop,dm gel,sinyal grubu,token satışı,ön satış" title="Kripto dolandırıcılık jargonu">Kripto Tuzağı</button>
+          <button class="template-btn" data-keywords="hesap satılık,takipçili hesap,onaylı hesap,ucuza bırakırım,acil satılık,tiktok hesap,insta hesap" title="Hesap ticareti ilanları">Hesap Satışı</button>
+          <button class="template-btn" data-keywords="papara at,havale yap,komisyonsuz,günlük gelir,kolay para,ek gelir,evden para kazan,günde 500" title="Sahte iş/gelir vaatleri">Kolay Para Tuzağı</button>
+          <button class="template-btn" data-keywords="kapıda ödeme yok,son 3 adet,stoklar tükeniyor,yarı fiyatına,elden teslim,sipariş ver dm,indirimli satış" title="Sahte satış ilanları">Sahte Satış İlanı</button>
+          <button class="template-btn" data-keywords="savcılıktan arıyoruz,hesabınız bloke,EFT yapın,masraf ödeyin,kargo ücreti,gümrük vergisi,ceza kesildi" title="Telefon/mesaj dolandırıcılığı">Telefon/SMS Tuzağı</button>
+          <button class="template-btn" data-keywords="garantili kazanç,günlük %5,referans kazan,pasif gelir,risk yok,yatırım fırsatı,forex sinyal,robot trader" title="Sahte yatırım vaatleri">Sahte Yatırım</button>
+          <button class="template-btn" data-keywords="sana hediye gönderdim,gümrükte kaldı,Western Union,MoneyGram,kargo bedeli,vize için para,askerdeyim yardım" title="Duygusal manipülasyon">Aşk Tuzağı</button>
+        </div>
 
-            <!-- Siber Saldırılar -->
-            <div class="templates-grid template-group" data-cat="cyber" style="display:none">
-              <button class="template-btn" data-keywords="dosyalarınız şifrelendi,bitcoin ödeyin,3 gün süreniz var,decrypt,fidye,kurtarma anahtarı,ödeme yapın" title="Fidye yazılım kalıpları">Fidye Yazılım</button>
-              <button class="template-btn" data-keywords="siteyi çökerttik,down ettik,erişilemiyor,sunucu patladı,DDoS attık,booter,stresser" title="DDoS saldırı paylaşımları">DDoS Saldırısı</button>
-              <button class="template-btn" data-keywords="dump paylaşıyorum,leak,sızdırıldı,kombo list,veritabanı,database,txt paylaş,mail:pass,şifre listesi" title="Sızdırılmış veri paylaşımı">Veri Sızıntısı/Leak</button>
-              <button class="template-btn" data-keywords="hackledim,paneli düşürdüm,shell yükledim,girdim,ele geçirdim,defaced,admin paneli,bypass ettim" title="Hack paylaşımları/övünme">Hack Övünmesi</button>
-              <button class="template-btn" data-keywords="crack indir,bedava premium,keygen,aktivasyon,patch,ücretsiz netflix,mod apk,serial key" title="Zararlı yazılım dağıtımı">Crack/Malware</button>
-              <button class="template-btn" data-keywords="0day,exploit,zafiyet buldum,poc,CVE,bug bounty,RCE,sql injection,XSS" title="Güvenlik açığı paylaşımı">Exploit/Zafiyet</button>
-            </div>
+        <!-- Siber Saldırılar -->
+        <div class="templates-grid template-group" data-cat="cyber" style="display:none">
+          <button class="template-btn" data-keywords="dosyalarınız şifrelendi,bitcoin ödeyin,3 gün süreniz var,decrypt,fidye,kurtarma anahtarı,ödeme yapın" title="Fidye yazılım kalıpları">Fidye Yazılım</button>
+          <button class="template-btn" data-keywords="siteyi çökerttik,down ettik,erişilemiyor,sunucu patladı,DDoS attık,booter,stresser" title="DDoS saldırı paylaşımları">DDoS Saldırısı</button>
+          <button class="template-btn" data-keywords="dump paylaşıyorum,leak,sızdırıldı,kombo list,veritabanı,database,txt paylaş,mail:pass,şifre listesi" title="Sızdırılmış veri paylaşımı">Veri Sızıntısı/Leak</button>
+          <button class="template-btn" data-keywords="hackledim,paneli düşürdüm,shell yükledim,girdim,ele geçirdim,defaced,admin paneli,bypass ettim" title="Hack paylaşımları/övünme">Hack Övünmesi</button>
+          <button class="template-btn" data-keywords="crack indir,bedava premium,keygen,aktivasyon,patch,ücretsiz netflix,mod apk,serial key" title="Zararlı yazılım dağıtımı">Crack/Malware</button>
+          <button class="template-btn" data-keywords="0day,exploit,zafiyet buldum,poc,CVE,bug bounty,RCE,sql injection,XSS" title="Güvenlik açığı paylaşımı">Exploit/Zafiyet</button>
+        </div>
 
-            <!-- Kimlik & Veri Hırsızlığı -->
-            <div class="templates-grid template-group" data-cat="identity" style="display:none">
-              <button class="template-btn" data-keywords="TC sorgu,kimlik sorgu,nüfus bilgisi,adres sorgu,GSM sorgu,HES sorgu,ikametgah,tapu sorgu" title="Yasadışı veri sorgulama hizmeti">Veri Sorgu Hizmeti</button>
-              <button class="template-btn" data-keywords="müşteri listesi,telefon numaraları,mail listesi,toplu SMS,veritabanı satılık,data satılık" title="Toplu veri satışı">Toplu Veri Satışı</button>
-              <button class="template-btn" data-keywords="deepfake,yüz değiştirme,sahte video yaptım,AI montaj,gerçek gibi,yapay zeka ile" title="Deepfake üretimi/paylaşımı">Deepfake</button>
-              <button class="template-btn" data-keywords="TC satılık,fullz,kimlik fotosu,ehliyet,nüfus cüzdanı,cc satılık,kart bilgisi" title="Kimlik/kart bilgi ticareti">Kimlik/CC Satışı</button>
-              <button class="template-btn" data-keywords="hat çalındı,numaram geçti,SMS gelmiyor,operatör devir,sim kopyala,hat devir" title="SIM kart ele geçirme">SIM Swap/Hat Çalma</button>
-            </div>
+        <!-- Kimlik & Veri Hırsızlığı -->
+        <div class="templates-grid template-group" data-cat="identity" style="display:none">
+          <button class="template-btn" data-keywords="TC sorgu,kimlik sorgu,nüfus bilgisi,adres sorgu,GSM sorgu,HES sorgu,ikametgah,tapu sorgu" title="Yasadışı veri sorgulama hizmeti">Veri Sorgu Hizmeti</button>
+          <button class="template-btn" data-keywords="müşteri listesi,telefon numaraları,mail listesi,toplu SMS,veritabanı satılık,data satılık" title="Toplu veri satışı">Toplu Veri Satışı</button>
+          <button class="template-btn" data-keywords="deepfake,yüz değiştirme,sahte video yaptım,AI montaj,gerçek gibi,yapay zeka ile" title="Deepfake üretimi/paylaşımı">Deepfake</button>
+          <button class="template-btn" data-keywords="TC satılık,fullz,kimlik fotosu,ehliyet,nüfus cüzdanı,cc satılık,kart bilgisi" title="Kimlik/kart bilgi ticareti">Kimlik/CC Satışı</button>
+          <button class="template-btn" data-keywords="hat çalındı,numaram geçti,SMS gelmiyor,operatör devir,sim kopyala,hat devir" title="SIM kart ele geçirme">SIM Swap/Hat Çalma</button>
+        </div>
 
-            <!-- Sosyal Medya Suçları -->
-            <div class="templates-grid template-group" data-cat="social" style="display:none">
-              <button class="template-btn" data-keywords="seni öldürürüm,gebertirim,bulacağım,kafana sıkarım,döverim,bıçaklarım,yakacağım,göreceksin,bitircem seni" title="Ölüm/yaralama tehdidi">Ölüm Tehdidi</button>
-              <button class="template-btn" data-keywords="seni bitireceğim,rezil ederim,ifşa ediyorum,herkes görsün,yayalım,adını yazıyorum,linç edin" title="Online tehdit/zorbalık">Tehdit/Zorbalık</button>
-              <button class="template-btn" data-keywords="orospu,şerefsiz,piç,köpek,it,haysiyetsiz,namussuz,sürtük,aşağılık,mal,gerizekalı,aptal" title="Hakaret/aşağılama tespiti">Hakaret/Aşağılama</button>
-              <button class="template-btn" data-keywords="görüntülerin bende,para at yoksa,ifşa ederim,video elimde,yayarım,herkes görür,ss aldım" title="Online şantaj kalıpları">Şantaj/Tehdit</button>
-              <button class="template-btn" data-keywords="fake hesap,sahte profil,adıma açılmış,taklit hesap,bu ben değilim,fotoğraflarımı kullanıyor" title="Sahte profil tespiti">Sahte Profil</button>
-              <button class="template-btn" data-keywords="paylaşın herkes görsün,duyun sesimizi,manipülasyon,gizlenen gerçek,uyanın,yalan söylüyorlar" title="Dezenformasyon kalıpları">Dezenformasyon</button>
-              <button class="template-btn" data-keywords="bot hesap,troll ordusu,organize saldırı,toplu şikayet,hedef alalım,linç edelim,raid" title="Koordineli saldırı">Organize Troll/Bot</button>
-            </div>
+        <!-- Sosyal Medya Suçları -->
+        <div class="templates-grid template-group" data-cat="social" style="display:none">
+          <button class="template-btn" data-keywords="seni öldürürüm,gebertirim,bulacağım,kafana sıkarım,döverim,bıçaklarım,yakacağım,göreceksin,bitircem seni" title="Ölüm/yaralama tehdidi">Ölüm Tehdidi</button>
+          <button class="template-btn" data-keywords="seni bitireceğim,rezil ederim,ifşa ediyorum,herkes görsün,yayalım,adını yazıyorum,linç edin" title="Online tehdit/zorbalık">Tehdit/Zorbalık</button>
+          <button class="template-btn" data-keywords="orospu,şerefsiz,piç,köpek,it,haysiyetsiz,namussuz,sürtük,aşağılık,mal,gerizekalı,aptal" title="Hakaret/aşağılama tespiti">Hakaret/Aşağılama</button>
+          <button class="template-btn" data-keywords="görüntülerin bende,para at yoksa,ifşa ederim,video elimde,yayarım,herkes görür,ss aldım" title="Online şantaj kalıpları">Şantaj/Tehdit</button>
+          <button class="template-btn" data-keywords="fake hesap,sahte profil,adıma açılmış,taklit hesap,bu ben değilim,fotoğraflarımı kullanıyor" title="Sahte profil tespiti">Sahte Profil</button>
+          <button class="template-btn" data-keywords="paylaşın herkes görsün,duyun sesimizi,manipülasyon,gizlenen gerçek,uyanın,yalan söylüyorlar" title="Dezenformasyon kalıpları">Dezenformasyon</button>
+          <button class="template-btn" data-keywords="bot hesap,troll ordusu,organize saldırı,toplu şikayet,hedef alalım,linç edelim,raid" title="Koordineli saldırı">Organize Troll/Bot</button>
+        </div>
 
-            <!-- Finansal Siber Suçlar -->
-            <div class="templates-grid template-group" data-cat="financial" style="display:none">
-              <button class="template-btn" data-keywords="banko maç,şikeli maç,maç satılık,kupon,canlı bahis,oran yüksek,kombine,bahis sitesi,kazandıran" title="Yasadışı bahis jargonu">Yasadışı Bahis</button>
-              <button class="template-btn" data-keywords="temiz para,paravan,naylon fatura,sahte şirket,IBAN kiralık,hesap kiralık,havale geçir" title="Para aklama jargonu">Para Aklama</button>
-              <button class="template-btn" data-keywords="mixer,tumbler,monero,izlenemez transfer,temizle,karıştır,kripto çevir,p2p,gönderdim gelsin" title="Kripto ile para aklama">Kripto Aklama</button>
-              <button class="template-btn" data-keywords="sahte dekont,bakiye gösteren,fake havale,havale geldi,EFT onayı,papara dekont" title="Sahte ödeme belgesi">Sahte Dekont</button>
-              <button class="template-btn" data-keywords="cc,fullz,cvv,kart bilgisi,skimmer,pos cihazı,kart kopyala,dump,bin,track" title="Kart hırsızlığı jargonu">CC/Kart Hırsızlığı</button>
-            </div>
+        <!-- Finansal Siber Suçlar -->
+        <div class="templates-grid template-group" data-cat="financial" style="display:none">
+          <button class="template-btn" data-keywords="banko maç,şikeli maç,maç satılık,kupon,canlı bahis,oran yüksek,kombine,bahis sitesi,kazandıran" title="Yasadışı bahis jargonu">Yasadışı Bahis</button>
+          <button class="template-btn" data-keywords="temiz para,paravan,naylon fatura,sahte şirket,IBAN kiralık,hesap kiralık,havale geçir" title="Para aklama jargonu">Para Aklama</button>
+          <button class="template-btn" data-keywords="mixer,tumbler,monero,izlenemez transfer,temizle,karıştır,kripto çevir,p2p,gönderdim gelsin" title="Kripto ile para aklama">Kripto Aklama</button>
+          <button class="template-btn" data-keywords="sahte dekont,bakiye gösteren,fake havale,havale geldi,EFT onayı,papara dekont" title="Sahte ödeme belgesi">Sahte Dekont</button>
+          <button class="template-btn" data-keywords="cc,fullz,cvv,kart bilgisi,skimmer,pos cihazı,kart kopyala,dump,bin,track" title="Kart hırsızlığı jargonu">CC/Kart Hırsızlığı</button>
+        </div>
 
-            <!-- Uyuşturucu & Yasadışı Ticaret -->
-            <div class="templates-grid template-group" data-cat="darkweb" style="display:none">
-              <button class="template-btn" data-keywords="kafam güzel,gözlerim kapanıyor,uçuyorum,taş oldum,patlattım,tüttürdüm,çektim,kafam gitti,yere yatırdı,uyuşmuşum" title="Kullanım sonrası paylaşımlar">Kullanıcı İfadeleri</button>
-              <button class="template-btn" data-keywords="ot,duman,bonzai,kristal,toz,hap,extacy,esrar,kubar,skunk,weed,420,joint,bong,nargile otu" title="Esrar/sentetik madde argoları">Esrar/Sentetik Argo</button>
-              <button class="template-btn" data-keywords="kokain,koko,beyaz,charlie,kar,eroin,hero,afyon,morfin,çekirdek,damar,iğne,şırınga" title="Sert uyuşturucu argoları">Kokain/Eroin Argo</button>
-              <button class="template-btn" data-keywords="hap,ecstasy,mdma,molly,met,metamfetamin,crystal meth,ice,speed,amfetamin,captagon" title="Sentetik hap/amfetamin argoları">Hap/Met Argo</button>
-              <button class="template-btn" data-keywords="gram satılık,paket var,stash,plug,connect,bırak al,randevu,drop,gel al,teslim noktası,kurye" title="Uyuşturucu satış/dağıtım">Satış/Dağıtım Jargonu</button>
-              <button class="template-btn" data-keywords="bu mal iyi,kaliteli mal,saf mal,etkili,vuruyor,kalitesini bilen,deneyenler bilir,tavsiye ederim" title="Uyuşturucu tavsiye/tanıtım">Madde Tavsiye/Tanıtım</button>
-              <button class="template-btn" data-keywords="diploma yapılır,ehliyet çıkarılır,sahte belge,sertifika,belgeci,garantili belge,orijinal gibi" title="Sahte belge üretim ilanları">Sahte Belge İlanı</button>
-              <button class="template-btn" data-keywords="gümrüksüz telefon,kaçak cihaz,vergisiz,ucuza cihaz,sıfır kutu,faturasız,garantisiz ama ucuz" title="Kaçak ürün satış kalıpları">Kaçak Ürün Satışı</button>
-            </div>
+        <!-- Uyuşturucu & Yasadışı Ticaret -->
+        <div class="templates-grid template-group" data-cat="darkweb" style="display:none">
+          <button class="template-btn" data-keywords="kafam güzel,gözlerim kapanıyor,uçuyorum,taş oldum,patlattım,tüttürdüm,çektim,kafam gitti,yere yatırdı,uyuşmuşum" title="Kullanım sonrası paylaşımlar">Kullanıcı İfadeleri</button>
+          <button class="template-btn" data-keywords="ot,duman,bonzai,kristal,toz,hap,extacy,esrar,kubar,skunk,weed,420,joint,bong,nargile otu" title="Esrar/sentetik madde argoları">Esrar/Sentetik Argo</button>
+          <button class="template-btn" data-keywords="kokain,koko,beyaz,charlie,kar,eroin,hero,afyon,morfin,çekirdek,damar,iğne,şırınga" title="Sert uyuşturucu argoları">Kokain/Eroin Argo</button>
+          <button class="template-btn" data-keywords="hap,ecstasy,mdma,molly,met,metamfetamin,crystal meth,ice,speed,amfetamin,captagon" title="Sentetik hap/amfetamin argoları">Hap/Met Argo</button>
+          <button class="template-btn" data-keywords="gram satılık,paket var,stash,plug,connect,bırak al,randevu,drop,gel al,teslim noktası,kurye" title="Uyuşturucu satış/dağıtım">Satış/Dağıtım Jargonu</button>
+          <button class="template-btn" data-keywords="bu mal iyi,kaliteli mal,saf mal,etkili,vuruyor,kalitesini bilen,deneyenler bilir,tavsiye ederim" title="Uyuşturucu tavsiye/tanıtım">Madde Tavsiye/Tanıtım</button>
+          <button class="template-btn" data-keywords="diploma yapılır,ehliyet çıkarılır,sahte belge,sertifika,belgeci,garantili belge,orijinal gibi" title="Sahte belge üretim ilanları">Sahte Belge İlanı</button>
+          <button class="template-btn" data-keywords="gümrüksüz telefon,kaçak cihaz,vergisiz,ucuza cihaz,sıfır kutu,faturasız,garantisiz ama ucuz" title="Kaçak ürün satış kalıpları">Kaçak Ürün Satışı</button>
+        </div>
 
-            <!-- Silah Kaçakçılığı -->
-            <div class="templates-grid template-group" data-cat="weapons" style="display:none">
-              <button class="template-btn" data-keywords="demir satılık,temiz tabanca,namlu,ruhsatsız,kurusıkı değil,ateşli silah,şarjör,mermi" title="Tabanca/silah satış argosu">Tabanca/Kısa Namlulu</button>
-              <button class="template-btn" data-keywords="uzun namlulu,tüfek,av tüfeği,pompalı,kalaşnikof,otomatik,tam otomatik,piyade tüfeği" title="Uzun namlulu silah ticareti">Tüfek/Uzun Namlulu</button>
-              <button class="template-btn" data-keywords="mermi satılık,fişek,kalibre,9mm,7.65,şarjör,mühimmat,cephane,barut" title="Mühimmat ticareti">Mermi/Mühimmat</button>
-              <button class="template-btn" data-keywords="bıçak satılık,sustalı,kama,muşta,biber gazı,elektroşok,yasaklı,kesici alet" title="Kesici/delici alet ve yasaklı savunma araçları">Kesici Alet/Yasaklı</button>
-              <button class="template-btn" data-keywords="patlayıcı,dinamit,TNT,C4,el bombası,havan,roketatar,mayın,düzenek" title="Patlayıcı madde ticareti">Patlayıcı Madde</button>
-              <button class="template-btn" data-keywords="silah kaçakçılık,sınırdan geçir,gümrüksüz,paket halinde,parti mal,toptan silah,kargo ile" title="Silah kaçakçılığı organizasyonu">Kaçakçılık Organizasyonu</button>
-              <button class="template-btn" data-keywords="silah yapımı,3d print,ghost gun,seri numarasız,ev yapımı,montaj,parça parça,gizli taşıma" title="Ev yapımı/izlenemez silah">Ev Yapımı/Ghost Gun</button>
-              <button class="template-btn" data-keywords="atış poligonu,denedim,test ettim,ateş ettim,hedef atışı,video çektim,silah göster" title="Ruhsatsız silah kullanım paylaşımları">Silah Kullanım/Gösteriş</button>
-            </div>
+        <!-- Silah Kaçakçılığı -->
+        <div class="templates-grid template-group" data-cat="weapons" style="display:none">
+          <button class="template-btn" data-keywords="demir satılık,temiz tabanca,namlu,ruhsatsız,kurusıkı değil,ateşli silah,şarjör,mermi" title="Tabanca/silah satış argosu">Tabanca/Kısa Namlulu</button>
+          <button class="template-btn" data-keywords="uzun namlulu,tüfek,av tüfeği,pompalı,kalaşnikof,otomatik,tam otomatik,piyade tüfeği" title="Uzun namlulu silah ticareti">Tüfek/Uzun Namlulu</button>
+          <button class="template-btn" data-keywords="mermi satılık,fişek,kalibre,9mm,7.65,şarjör,mühimmat,cephane,barut" title="Mühimmat ticareti">Mermi/Mühimmat</button>
+          <button class="template-btn" data-keywords="bıçak satılık,sustalı,kama,muşta,biber gazı,elektroşok,yasaklı,kesici alet" title="Kesici/delici alet ve yasaklı savunma araçları">Kesici Alet/Yasaklı</button>
+          <button class="template-btn" data-keywords="patlayıcı,dinamit,TNT,C4,el bombası,havan,roketatar,mayın,düzenek" title="Patlayıcı madde ticareti">Patlayıcı Madde</button>
+          <button class="template-btn" data-keywords="silah kaçakçılık,sınırdan geçir,gümrüksüz,paket halinde,parti mal,toptan silah,kargo ile" title="Silah kaçakçılığı organizasyonu">Kaçakçılık Organizasyonu</button>
+          <button class="template-btn" data-keywords="silah yapımı,3d print,ghost gun,seri numarasız,ev yapımı,montaj,parça parça,gizli taşıma" title="Ev yapımı/izlenemez silah">Ev Yapımı/Ghost Gun</button>
+          <button class="template-btn" data-keywords="atış poligonu,denedim,test ettim,ateş ettim,hedef atışı,video çektim,silah göster" title="Ruhsatsız silah kullanım paylaşımları">Silah Kullanım/Gösteriş</button>
+        </div>
 
-            <!-- Müstehcenlik -->
-            <div class="templates-grid template-group" data-cat="obscenity" style="display:none">
-              <button class="template-btn" data-keywords="sikerim,sikeyim,sikmek,siktim,sokarım,soktum,götünü,amına,yarrak,taşak,orospu,kaltak" title="Cinsel küfür/hakaret tespiti">Cinsel Küfür/Hakaret</button>
-              <button class="template-btn" data-keywords="göte bak,memeye bak,kalça,bacak,frikik,dekoltaj,sexy,çıplak,nudes,açık pozlar" title="Cinsel obje/teşhircilik paylaşımı">Teşhircilik/Objeleme</button>
-              <button class="template-btn" data-keywords="ifşa,sızdırıldı,özel video,gizli çekim,izinsiz kayıt,rızasız paylaşım,mahrem,sex tape" title="İzinsiz cinsel içerik paylaşımı">İfşa/İzinsiz Paylaşım</button>
-              <button class="template-btn" data-keywords="nude satılık,özel içerik,premium içerik,dm gel,özel arşiv,mega link,drive link,onlyfans,show yapıyorum" title="Yasadışı cinsel içerik ticareti">Cinsel İçerik Satışı</button>
-              <button class="template-btn" data-keywords="gizli çekim,banyo,soyunma odası,tuvalet,röntgenci,etek altı,hidden cam,spy cam,upskirt" title="Gizli çekim/röntgencilik">Gizli Çekim/Voyeur</button>
-              <button class="template-btn" data-keywords="escort,randevu,masaj salonu,VIP hizmet,bayan aranıyor,saatlik,gecelik,otel,buluşma" title="Fuhuş/escort ilanları">Fuhuş/Escort İlanı</button>
-              <button class="template-btn" data-keywords="seni sikerim,tecavüz,zorla,ırzına,zorlarım,kaçırırım,döverim,öldürürüm,yakarım" title="Cinsel şiddet tehdidi tespiti">Cinsel Şiddet Tehdidi</button>
-              <button class="template-btn" data-keywords="deepfake porn,sahte porno,yüz montaj,ünlü ifşa,AI porno,fake nude,montaj video" title="Deepfake pornografi tespiti">Deepfake Pornografi</button>
-              <button class="template-btn" data-keywords="sextortion,görüntülü aradı,kaydetti,para istiyor,ifşa tehdidi,intim görüntü,yayarım" title="Cinsel şantaj tespiti">Sextortion/Cinsel Şantaj</button>
-              <button class="template-btn" data-keywords="cinsel taciz,taciz etti,dokundu,elle,mesaj attı,dick pic,fotoğraf gönderdi,sapık,iğrenç" title="Cinsel taciz ihbar/mağduriyet">Cinsel Taciz İhbarı</button>
-            </div>
+        <!-- Müstehcenlik -->
+        <div class="templates-grid template-group" data-cat="obscenity" style="display:none">
+          <button class="template-btn" data-keywords="sikerim,sikeyim,sikmek,siktim,sokarım,soktum,götünü,amına,yarrak,taşak,orospu,kaltak" title="Cinsel küfür/hakaret tespiti">Cinsel Küfür/Hakaret</button>
+          <button class="template-btn" data-keywords="göte bak,memeye bak,kalça,bacak,frikik,dekoltaj,sexy,çıplak,nudes,açık pozlar" title="Cinsel obje/teşhircilik paylaşımı">Teşhircilik/Objeleme</button>
+          <button class="template-btn" data-keywords="ifşa,sızdırıldı,özel video,gizli çekim,izinsiz kayıt,rızasız paylaşım,mahrem,sex tape" title="İzinsiz cinsel içerik paylaşımı">İfşa/İzinsiz Paylaşım</button>
+          <button class="template-btn" data-keywords="nude satılık,özel içerik,premium içerik,dm gel,özel arşiv,mega link,drive link,onlyfans,show yapıyorum" title="Yasadışı cinsel içerik ticareti">Cinsel İçerik Satışı</button>
+          <button class="template-btn" data-keywords="gizli çekim,banyo,soyunma odası,tuvalet,röntgenci,etek altı,hidden cam,spy cam,upskirt" title="Gizli çekim/röntgencilik">Gizli Çekim/Voyeur</button>
+          <button class="template-btn" data-keywords="escort,randevu,masaj salonu,VIP hizmet,bayan aranıyor,saatlik,gecelik,otel,buluşma" title="Fuhuş/escort ilanları">Fuhuş/Escort İlanı</button>
+          <button class="template-btn" data-keywords="seni sikerim,tecavüz,zorla,ırzına,zorlarım,kaçırırım,döverim,öldürürüm,yakarım" title="Cinsel şiddet tehdidi tespiti">Cinsel Şiddet Tehdidi</button>
+          <button class="template-btn" data-keywords="deepfake porn,sahte porno,yüz montaj,ünlü ifşa,AI porno,fake nude,montaj video" title="Deepfake pornografi tespiti">Deepfake Pornografi</button>
+          <button class="template-btn" data-keywords="sextortion,görüntülü aradı,kaydetti,para istiyor,ifşa tehdidi,intim görüntü,yayarım" title="Cinsel şantaj tespiti">Sextortion/Cinsel Şantaj</button>
+          <button class="template-btn" data-keywords="cinsel taciz,taciz etti,dokundu,elle,mesaj attı,dick pic,fotoğraf gönderdi,sapık,iğrenç" title="Cinsel taciz ihbar/mağduriyet">Cinsel Taciz İhbarı</button>
+        </div>
 
-            <!-- Terör & Propaganda -->
-            <div class="templates-grid template-group" data-cat="terror" style="display:none">
-              <button class="template-btn" data-keywords="PKK,gerilla,dağ,halk savunma,HPG,KCK,Kandil,Öcalan,serok,başkan apo,özgürlük hareketi" title="PKK propaganda ve sempatizanlık">PKK / KCK</button>
-              <button class="template-btn" data-keywords="YPG,SDG,SDF,Rojava,kanton,özerk yönetim,demokratik özerklik,PYD,Kobani" title="YPG/PYD propaganda">YPG / PYD / Rojava</button>
-              <button class="template-btn" data-keywords="DEAŞ,IŞİD,hilafet,halife,şeriat,cihat,mücahid,kafir,dar'ül harp,tekfir,biat,ümmet" title="DEAŞ/IŞİD propaganda dili">DEAŞ / IŞİD</button>
-              <button class="template-btn" data-keywords="El Kaide,cihad,mücahid,el nusra,şehid,küfür diyarı,tağut,dar'ül islam,hicret" title="El Kaide bağlantılı jargon">El Kaide / El Nusra</button>
-              <button class="template-btn" data-keywords="FETÖ,cemaat,hizmet,abi,abla,himmet,sohbet,bylock,bank asya,morbeyin,eagle,ışık evleri" title="FETÖ yapılanma ve iletişim">FETÖ / PDY</button>
-              <button class="template-btn" data-keywords="DHKP-C,devrimci,halk cephesi,parti cephesi,devrimci sol,oligarşi,faşizm,halk savaşı" title="DHKP-C propaganda">DHKP-C / Sol Örgütler</button>
-              <button class="template-btn" data-keywords="direniş,intifada,mücadele,zafer yakın,uyanış,kurtuluş,şehit,intikam,dava,savaşçı,fedai" title="Genel örgüt propaganda kalıpları">Genel Propaganda Dili</button>
-              <button class="template-btn" data-keywords="kardeşler toplanın,eylem vakti,hazır olun,buluşma noktası,hedef belirlendi,operasyon,saldırı planı" title="Eylem planlama/çağrı tespiti">Eylem Çağrısı</button>
-              <button class="template-btn" data-keywords="bağış,yardım fonu,dayanışma,himmet,aidat,örgüt kasası,para toplama,kripto bağış,kampanya" title="Terör finansmanı tespiti">Terör Finansmanı</button>
-              <button class="template-btn" data-keywords="militan,savaşçı,eğitim kampı,katılım,dağa çıkmak,hicret etmek,cepheye gitmek,gönüllü" title="Örgüte katılım/eleman tespiti">Eleman Devşirme</button>
-              <button class="template-btn" data-keywords="bomba yapımı,patlayıcı,el yapımı,IED,canlı bomba,intihar saldırısı,eylem aracı,düzenek" title="Saldırı hazırlık tespiti">Saldırı Hazırlığı</button>
-              <button class="template-btn" data-keywords="şehit düştü,intikam alınacak,kanı yerde kalmayacak,hesap sorulacak,misilleme,öç" title="Şiddete teşvik/intikam çağrısı">Şiddete Teşvik</button>
-              <button class="template-btn" data-keywords="gizli kanal,telegram grubu,signal,şifreli iletişim,kod isim,parola,güvenli hat,VPN" title="Şifreli iletişim tespiti">Şifreli İletişim</button>
-              <button class="template-btn" data-keywords="bayrak,amblem,marş,slogan,zafer işareti,örgüt sembolü,pankart,afiş,duvar yazısı" title="Örgüt sembol/işaret tespiti">Sembol & İşaret</button>
-            </div>
+        <!-- Terör & Propaganda (Genişletilmiş) -->
+        <div class="templates-grid template-group" data-cat="terror" style="display:none">
+          <button class="template-btn" data-keywords="PKK,gerilla,dağ,halk savunma,HPG,KCK,Kandil,Öcalan,serok,başkan apo,özgürlük hareketi" title="PKK propaganda ve sempatizanlık">PKK / KCK</button>
+          <button class="template-btn" data-keywords="YPG,SDG,SDF,Rojava,kanton,özerk yönetim,demokratik özerklik,PYD,Kobani" title="YPG/PYD propaganda">YPG / PYD / Rojava</button>
+          <button class="template-btn" data-keywords="DEAŞ,IŞİD,hilafet,halife,şeriat,cihat,mücahid,kafir,dar'ül harp,tekfir,biat,ümmet" title="DEAŞ/IŞİD propaganda dili">DEAŞ / IŞİD</button>
+          <button class="template-btn" data-keywords="El Kaide,cihad,mücahid,el nusra,şehid,küfür diyarı,tağut,dar'ül islam,hicret" title="El Kaide bağlantılı jargon">El Kaide / El Nusra</button>
+          <button class="template-btn" data-keywords="FETÖ,cemaat,hizmet,abi,abla,himmet,sohbet,bylock,bank asya,morbeyin,eagle,ışık evleri" title="FETÖ yapılanma ve iletişim">FETÖ / PDY</button>
+          <button class="template-btn" data-keywords="DHKP-C,devrimci,halk cephesi,parti cephesi,devrimci sol,oligarşi,faşizm,halk savaşı" title="DHKP-C propaganda">DHKP-C / Sol Örgütler</button>
+          <button class="template-btn" data-keywords="direniş,intifada,mücadele,zafer yakın,uyanış,kurtuluş,şehit,intikam,dava,savaşçı,fedai" title="Genel örgüt propaganda kalıpları">Genel Propaganda Dili</button>
+          <button class="template-btn" data-keywords="kardeşler toplanın,eylem vakti,hazır olun,buluşma noktası,hedef belirlendi,operasyon,saldırı planı" title="Eylem planlama/çağrı tespiti">Eylem Çağrısı</button>
+          <button class="template-btn" data-keywords="bağış,yardım fonu,dayanışma,himmet,aidat,örgüt kasası,para toplama,kripto bağış,kampanya" title="Terör finansmanı tespiti">Terör Finansmanı</button>
+          <button class="template-btn" data-keywords="militan,savaşçı,eğitim kampı,katılım,dağa çıkmak,hicret etmek,cepheye gitmek,gönüllü" title="Örgüte katılım/eleman tespiti">Eleman Devşirme</button>
+          <button class="template-btn" data-keywords="bomba yapımı,patlayıcı,el yapımı,IED,canlı bomba,intihar saldırısı,eylem aracı,düzenek" title="Saldırı hazırlık tespiti">Saldırı Hazırlığı</button>
+          <button class="template-btn" data-keywords="şehit düştü,intikam alınacak,kanı yerde kalmayacak,hesap sorulacak,misilleme,öç" title="Şiddete teşvik/intikam çağrısı">Şiddete Teşvik</button>
+          <button class="template-btn" data-keywords="gizli kanal,telegram grubu,signal,şifreli iletişim,kod isim,parola,güvenli hat,VPN" title="Şifreli iletişim tespiti">Şifreli İletişim</button>
+          <button class="template-btn" data-keywords="bayrak,amblem,marş,slogan,zafer işareti,örgüt sembolü,pankart,afiş,duvar yazısı" title="Örgüt sembol/işaret tespiti">Sembol & İşaret</button>
+        </div>
 
-            <!-- Çocuk Güvenliği -->
-            <div class="templates-grid template-group" data-cat="child" style="display:none">
-              <button class="template-btn" data-keywords="kaç yaşındasın,fotoğraf at,özel konuşalım,sır kalır,kimseye söyleme,buluşalım,hediye alırım" title="Grooming kalıpları — çocuğa yaklaşma">Grooming Kalıpları</button>
-              <button class="template-btn" data-keywords="çocuk ifşa,küçük yaş,reşit değil,underage,minor,lolita,pedo" title="Çocuk istismar içeriği tespiti">İstismar İçerik Tespiti</button>
-              <button class="template-btn" data-keywords="kayıp çocuk,bulunamadı,son görüldüğü yer,aranan çocuk,ailesi arıyor,kayıp ilan" title="Kayıp çocuk ilanları">Kayıp Çocuk</button>
-              <button class="template-btn" data-keywords="çocuk işçi,okula gitmiyor,çalıştırılıyor,dilendiriliyor,sokakta çocuk" title="Çocuk hakları ihlalleri">Çocuk İstismarı/İhmal</button>
-            </div>
+        <!-- Çocuk Güvenliği -->
+        <div class="templates-grid template-group" data-cat="child" style="display:none">
+          <button class="template-btn" data-keywords="kaç yaşındasın,fotoğraf at,özel konuşalım,sır kalır,kimseye söyleme,buluşalım,hediye alırım" title="Grooming kalıpları — çocuğa yaklaşma">Grooming Kalıpları</button>
+          <button class="template-btn" data-keywords="çocuk ifşa,küçük yaş,reşit değil,underage,minor,lolita,pedo" title="Çocuk istismar içeriği tespiti">İstismar İçerik Tespiti</button>
+          <button class="template-btn" data-keywords="kayıp çocuk,bulunamadı,son görüldüğü yer,aranan çocuk,ailesi arıyor,kayıp ilan" title="Kayıp çocuk ilanları">Kayıp Çocuk</button>
+          <button class="template-btn" data-keywords="çocuk işçi,okula gitmiyor,çalıştırılıyor,dilendiriliyor,sokakta çocuk" title="Çocuk hakları ihlalleri">Çocuk İstismarı/İhmal</button>
+        </div>
 
-            <!-- Dijital Delil & OSINT -->
-            <div class="templates-grid template-group" data-cat="evidence" style="display:none">
-              <button class="template-btn" data-keywords="buradayım,check-in,konum paylaştı,lokasyon,şu an burada,geldim,mekan" title="Konum paylaşımı tespiti">Konum/Check-in</button>
-              <button class="template-btn" data-keywords="telefonum çalındı,IMEI,kayıp cihaz,bulan arasın,çalınan telefon,seri numarası" title="Çalıntı cihaz tespiti">IMEI/Cihaz Tespiti</button>
-              <button class="template-btn" data-keywords="plaka,bu araba,şüpheli araç,çalıntı araç,kaza yapan,kaçtı,araç aranıyor" title="Araç/plaka tespiti">Plaka/Araç Tespiti</button>
-              <button class="template-btn" data-keywords="şikayet,suç duyurusu,savcılığa verdim,polise bildirdim,ihbar ettim,mağdurum" title="Mağdur/ihbar paylaşımları">Mağdur İhbarları</button>
-              <button class="template-btn" data-keywords="ekran görüntüsü,kanıt,mesaj ss,delil,ispat,kaydettim,arşivledim,wayback" title="Dijital delil toplama">Dijital Delil/SS</button>
-            </div>
-          </div>
+        <!-- Dijital Delil & OSINT -->
+        <div class="templates-grid template-group" data-cat="evidence" style="display:none">
+          <button class="template-btn" data-keywords="buradayım,check-in,konum paylaştı,lokasyon,şu an burada,geldim,mekan" title="Konum paylaşımı tespiti">Konum/Check-in</button>
+          <button class="template-btn" data-keywords="telefonum çalındı,IMEI,kayıp cihaz,bulan arasın,çalınan telefon,seri numarası" title="Çalıntı cihaz tespiti">IMEI/Cihaz Tespiti</button>
+          <button class="template-btn" data-keywords="plaka,bu araba,şüpheli araç,çalıntı araç,kaza yapan,kaçtı,araç aranıyor" title="Araç/plaka tespiti">Plaka/Araç Tespiti</button>
+          <button class="template-btn" data-keywords="şikayet,suç duyurusu,savcılığa verdim,polise bildirdim,ihbar ettim,mağdurum" title="Mağdur/ihbar paylaşımları">Mağdur İhbarları</button>
+          <button class="template-btn" data-keywords="ekran görüntüsü,kanıt,mesaj ss,delil,ispat,kaydettim,arşivledim,wayback" title="Dijital delil toplama">Dijital Delil/SS</button>
         </div>
       </div>
     </section>
@@ -215,8 +213,10 @@
         </div>
         <h2 class="section-title">Konum</h2>
       </div>
+      <div class="location-search-row">
+        <input type="text" id="locationSearch" class="input-field" placeholder="İl ara..." autocomplete="off" />
+      </div>
       <div class="location-row">
-        <input type="text" id="locationSearch" class="input-field location-search-input" placeholder="İl ara..." autocomplete="off" />
         <select id="locationSelect" class="select-field flex-1">
           <option value="turkey">Tüm Türkiye</option>
           <option value="adana">Adana</option>
@@ -302,8 +302,19 @@
           <option value="zonguldak">Zonguldak</option>
           <option value="none">Konum Filtresi Yok</option>
         </select>
+        <select id="radiusSelect" class="select-field">
+          <option value="25">25 km</option>
+          <option value="50">50 km</option>
+          <option value="100" selected>100 km</option>
+          <option value="200">200 km</option>
+          <option value="500">500 km</option>
+          <option value="800">800 km</option>
+        </select>
       </div>
-      <p class="location-hint">X platformunun konum doğruluğu sınırlıdır, sonuçlar yaklaşık olabilir.</p>
+      <div class="location-info" id="locationInfo">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Türkiye genelinde arama yapılacak (geocode:39.0,35.0,800km)
+      </div>
     </section>
 
     <!-- Search Action -->
@@ -362,7 +373,6 @@
           <option value="newest">En Yeni</option>
           <option value="likes">En Beğenilen</option>
           <option value="retweets">En Çok RT</option>
-          <option value="views">En Çok Görüntülenen</option>
         </select>
         <select id="searchType" class="select-field">
           <option value="live">En Son</option>
@@ -370,36 +380,6 @@
           <option value="image">Resimler</option>
           <option value="video">Videolar</option>
         </select>
-      </div>
-    </section>
-
-    <!-- View Controls: Filters + Grid/List Toggle -->
-    <section class="section view-controls-section">
-      <!-- Filter Tabs -->
-      <div class="view-filter-tabs" id="viewFilterTabs">
-        <button class="view-filter-tab active" data-filter="all">Tümü</button>
-        <button class="view-filter-tab" data-filter="media">Medya</button>
-        <button class="view-filter-tab" data-filter="verified">Doğrulanmış</button>
-        <button class="view-filter-tab" data-filter="high-engagement">Yüksek Etkileşim</button>
-      </div>
-      <!-- View Mode + Column Count -->
-      <div class="view-mode-row">
-        <div class="view-mode-toggle" id="viewModeToggle">
-          <button class="view-mode-btn active" data-mode="grid" title="Izgara Görünümü">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </button>
-          <button class="view-mode-btn" data-mode="list" title="Liste Görünümü">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="col-count-toggle" id="colCountToggle">
-          <button class="col-count-btn" data-cols="1">1</button>
-          <button class="col-count-btn" data-cols="2">2</button>
-          <button class="col-count-btn active" data-cols="3">3</button>
-          <button class="col-count-btn" data-cols="4">4</button>
-          <button class="col-count-btn col-auto-btn" data-cols="auto" title="Otomatik: panel genişliğine göre 5+ sütun">5+</button>
-        </div>
-        <span class="results-count" id="resultsCount">0 sonuç</span>
       </div>
     </section>
 
@@ -416,8 +396,18 @@
         <p class="empty-desc">Anahtar kelimeleri girin ve "X'te Ara" butonuna basın. Türkiye'deki tweetler otomatik getirilecek.</p>
       </div>
 
-      <!-- Tweet grid/list container -->
-      <div id="tweetList" class="tweet-list tweet-grid cols-3"></div>
+      <!-- Tweet list -->
+      <div id="tweetList" class="tweet-list"></div>
+    </section>
+
+    <!-- Export Section -->
+    <section class="section export-section" id="exportSection" style="display:none">
+      <button id="btnExport" class="btn btn-ghost full-width">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Tweetleri JSON Olarak İndir
+      </button>
     </section>
 
 
