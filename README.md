@@ -27,10 +27,12 @@
 - **Tweet'e Kaydırma** — Paneldeki tweet'e tıklayarak sayfada ilgili tweet'e otomatik kaydırma
 
 ### Konum Filtreleme
-- **81 İl Desteği** — Türkiye'nin tüm illeri geocode verileriyle birlikte
+- **81 İl Desteği** — Türkiye'nin tüm illeri merkez koordinatları ve referans yarıçaplarıyla birlikte
 - **Yarıçap Ayarı** — 25km, 50km, 100km, 200km, 500km, 800km seçenekleri
 - **İl Arama** — Hızlı il arama kutusu
-- **X Geocode Entegrasyonu** — `geocode:lat,lng,radius` formatında otomatik arama
+- **İl odaklı X araması** — X web aramasında sonuç kaybını azaltmak için il adı, Türkçe karakter varyasyonu ve hashtag birlikte aranır
+
+> Not: X web aramasında `geocode` sorgusu birleşik kelime aramalarında sonuç vermeyebildiği için aktif arama il adı ve hashtag varyasyonlarıyla yapılır. Yarıçap alanı referans bilgisi olarak korunur. Profil konumu X gönderi kartında paylaşılmadığı için “il yerel akışı”, metninde il adı/hashtag geçen gönderileri ayrı gösterir.
 
 ### Siber Suç Tespit Şablonları (80+ Şablon)
 
@@ -51,9 +53,12 @@
 ### Sıralama & Filtreleme
 - **Sıralama** — Alaka düzeni, en yeni, en beğenilen, en çok RT
 - **Arama Tipi** — En son, popüler, resimler, videolar
+- **Haber Grid'i** — Sonuçlar medya-öncelikli, responsive kart/grid düzeninde gösterilir
 
 ### Dışa Aktarma & Diğer
 - **JSON Dışa Aktarma** — Eşleşen tweetleri JSON dosyası olarak indirme
+- **Çok Kaynaklı Yerel Akış** — X sonuçları, Google News RSS yerel haberleri ve yetkili Facebook kaynak bağlantıları aynı panelde tutulur
+- **Facebook Güvenli Kaynak Açma** — Yetkili Facebook sayfa/grup bağlantısını yeni sekmede açar; Meta API yetkisi olmadan otomatik profil/grup taraması yapmaz
 - **Karanlık/Açık Tema** — Tema değiştirme desteği
 - **İstatistik Paneli** — Toplam tweet, eşleşen sayısı, eşleşme oranı
 - **Ekran Görüntüsü** — html2canvas ile tweet ekran görüntüsü alma

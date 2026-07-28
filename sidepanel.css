@@ -496,6 +496,77 @@ body {
   background: var(--bg-tertiary);
 }
 
+.location-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.local-results-section {
+  background: var(--blue-bg);
+}
+
+.local-icon {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.local-results-desc {
+  margin: -4px 0 2px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.local-search-btn {
+  margin-top: 8px;
+}
+
+.facebook-source-box {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.source-box-title {
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.source-box-row {
+  display: flex;
+  gap: 6px;
+}
+
+.source-box-row .input-field {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11px;
+}
+
+.source-box-note {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.local-tweet-list {
+  padding: 10px 0 2px;
+}
+
 /* ── Search Action ── */
 .search-action-section {
   padding: 10px 16px;
@@ -606,17 +677,24 @@ body {
 }
 
 .tweet-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  padding: 12px 16px 20px;
 }
 
 .tweet-card {
   display: flex;
   flex-direction: column;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   animation: tweetIn 0.25s ease;
 }
 
@@ -627,6 +705,24 @@ body {
 
 .tweet-card:hover {
   background: var(--bg-hover);
+  border-color: rgba(29, 155, 240, 0.45);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Haber portalı hissi: medya önde, başlık/metin sınırlı yükseklikte,
+   alt satır bütün kartlarda aynı hizaya yakın kalır. */
+.tweet-card .tweet-header {
+  min-height: 34px;
+}
+
+.tweet-card .tweet-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  min-height: 0;
+  margin: 2px 0 10px;
 }
 
 .tweet-header {
@@ -697,6 +793,10 @@ body {
   margin-bottom: 8px;
 }
 
+.tweet-card .tweet-text {
+  min-height: 0;
+}
+
 .tweet-text .highlight {
   background: rgba(29, 155, 240, 0.2);
   color: var(--blue);
@@ -707,10 +807,21 @@ body {
 
 /* ── X-Style Image Grid ── */
 .tweet-images {
-  margin-bottom: 8px;
-  border-radius: 16px;
+  margin: 2px 0 10px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
+}
+
+/* DeepHaber benzeri haber kartları: medya ve metin aynı kartta, dengeli yükseklik */
+.tweet-card .tweet-images { flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .tweet-list {
+    grid-template-columns: 1fr;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 
 .tweet-images img {
@@ -842,7 +953,11 @@ body {
 
 .tweet-stats {
   display: flex;
-  gap: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
 }
 
 .tweet-stat {
@@ -926,6 +1041,11 @@ body {
 .badge-video {
   background: var(--red-light);
   color: var(--red);
+}
+
+.badge-news {
+  background: rgba(120, 86, 255, 0.12);
+  color: var(--purple);
 }
 
 /* ── Empty State ── */

@@ -8,7 +8,7 @@
 
   // ── Türkiye 81 İl Geocode Verileri (Alfabetik) ──
   const LOCATIONS = {
-    turkey:         { lat: 39.0,    lng: 35.0,    name: "Tüm Türkiye",    defaultRadius: "800" },
+    turkey:         { lat: 39.0,    lng: 35.0,    name: "Tüm Türkiye",    defaultRadius: "1000" },
     adana:          { lat: 37.0000, lng: 35.3213, name: "Adana",           defaultRadius: "50"  },
     adiyaman:       { lat: 37.7641, lng: 38.2762, name: "Adıyaman",        defaultRadius: "50"  },
     afyonkarahisar: { lat: 38.7636, lng: 30.5406, name: "Afyonkarahisar",  defaultRadius: "50"  },
@@ -120,6 +120,16 @@
   const radiusSelect = $("#radiusSelect");
   const locationInfo = $("#locationInfo");
   const tweetList = $("#tweetList");
+  const localResultsSection = $("#localResultsSection");
+  const localResultsTitle = $("#localResultsTitle");
+  const localResultsCount = $("#localResultsCount");
+  const localTweetList = $("#localTweetList");
+  const btnLocalSearch = $("#btnLocalSearch");
+  const btnLocalNews = $("#btnLocalNews");
+  const btnOpenFacebookSearch = $("#btnOpenFacebookSearch");
+  const facebookSourceUrl = $("#facebookSourceUrl");
+  const btnOpenFacebookSource = $("#btnOpenFacebookSource");
+  const sourceFilter = $("#sourceFilter");
   const emptyState = $("#emptyState");
   const exportSection = $("#exportSection");
   const statTotal = $("#statTotal");
@@ -157,18 +167,22 @@
     // 50-100 kelime olabileceği için grupla
     const queryParts = keywords.map((kw) => {
       // Birden fazla kelime içeren terimler tırnak içine al
-      if (kw.includes(" ")) return `"${kw}"`;
-      return kw;
+      const safeKeyword = kw.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim();
+      if (safeKeyword.includes(" ")) return `"${safeKeyword}"`;
+      return safeKeyword;
     });
 
-    let query = queryParts.join(" OR ");
+    // Konum operatörünün yalnızca son kelimeye uygulanmaması için OR grubunu
+    // parantezle. Aksi halde X, çoklu aramalarda beklenmeyen sonuçlar döndürebilir.
+    let query = queryParts.length > 1 ? `(${queryParts.join(" OR ")})` : queryParts[0];
 
-    // Konum filtresi
+    // X web aramasında geocode operatörü birçok sorguda sonuç döndürmüyor.
+    // İl seçiliyken il adı ve hashtag varyasyonlarını kullanıyoruz.
     const locKey = locationSelect.value;
     const loc = LOCATIONS[locKey];
-    if (loc) {
-      const radius = locKey === "turkey" ? loc.defaultRadius : radiusSelect.value;
-      query += ` geocode:${loc.lat},${loc.lng},${radius}km`;
+    if (loc && locKey !== "turkey") {
+      const locationClause = buildLocationSearchClause(locKey, loc);
+      if (locationClause) query += ` (${locationClause})`;
     }
 
     // Arama tipi
@@ -212,7 +226,8 @@
     updateStats();
     renderTweets();
 
-    showToast(`${keywords.length} kelime ile Türkiye'de aranıyor...`, "info");
+    const selectedLocation = LOCATIONS[locationSelect.value];
+    showToast(`${keywords.length} kelime ile ${selectedLocation?.name || "seçili bölgede"} aranıyor...`, "info");
 
     // Aktif X sekmesini bu URL'ye yönlendir
     chrome.runtime.sendMessage({
@@ -229,6 +244,124 @@
     });
   }
 
+  function executeLocalSearch() {
+    const locKey = locationSelect.value;
+    const loc = LOCATIONS[locKey];
+    const locationClause = buildLocationSearchClause(locKey, loc);
+    if (!locationClause) {
+      showToast("Önce bir il seçin", "error");
+      return;
+    }
+
+    const type = searchType.value;
+    const query = `(${locationClause})`;
+    const url = `https://x.com/search?q=${encodeURIComponent(query)}&src=typed_query&f=${type}`;
+    lastSearchUrl = url;
+    allTweets = [];
+    filteredTweets = [];
+    updateStats();
+    renderTweets();
+
+    showToast(`${loc.name} ile ilgili gönderiler aranıyor...`, "info");
+    chrome.runtime.sendMessage({ type: "NAVIGATE_TO_SEARCH", url }).catch(() => {});
+    [3000, 5000, 8000, 12000].forEach((delay) => {
+      setTimeout(() => requestScan(), delay);
+    });
+  }
+
+  async function fetchLocalNews() {
+    const loc = LOCATIONS[locationSelect.value];
+    if (!loc || locationSelect.value === "turkey" || locationSelect.value === "none") {
+      showToast("Önce bir il seçin", "error");
+      return;
+    }
+
+    const query = encodeURIComponent(`"${loc.name}" OR "${normalizeTr(loc.name)}"`);
+    const rssUrl = `https://news.google.com/rss/search?q=${query}&hl=tr&gl=TR&ceid=TR:tr`;
+    btnLocalNews.classList.add("scanning");
+    showToast(`${loc.name} yerel haberleri getiriliyor...`, "info");
+
+    try {
+      const response = await fetch(rssUrl, { headers: { Accept: "application/rss+xml, application/xml" } });
+      if (!response.ok) throw new Error(`RSS ${response.status}`);
+      const xml = new DOMParser().parseFromString(await response.text(), "text/xml");
+      const items = Array.from(xml.querySelectorAll("item")).slice(0, 30);
+      const existingIds = new Set(allTweets.map((tweet) => tweet.id));
+      let added = 0;
+
+      items.forEach((item, index) => {
+        const title = item.querySelector("title")?.textContent?.trim() || "";
+        const description = item.querySelector("description")?.textContent?.replace(/<[^>]*>/g, " ").trim() || "";
+        const link = item.querySelector("link")?.textContent?.trim() || "";
+        const sourceName = item.querySelector("source")?.textContent?.trim() || "Google News";
+        const pubDate = item.querySelector("pubDate")?.textContent?.trim() || "";
+        const id = `news_${link || title}_${index}`;
+        if (!title || existingIds.has(id)) return;
+
+        allTweets.push({
+          id,
+          text: description ? `${title} — ${description}` : title,
+          username: "",
+          displayName: sourceName,
+          tweetUrl: link,
+          timestamp: pubDate ? new Date(pubDate).toISOString() : "",
+          timeText: pubDate ? new Date(pubDate).toLocaleDateString("tr-TR") : "",
+          replies: "0",
+          retweets: "0",
+          likes: "0",
+          views: "",
+          hasImages: false,
+          hasVideo: false,
+          isVerified: false,
+          images: [],
+          sourceType: "news",
+        });
+        existingIds.add(id);
+        added++;
+      });
+
+      filterAndRender();
+      showToast(`${added} yerel haber eklendi`, "success");
+    } catch (error) {
+      LOG("Yerel haber RSS hatası:", error);
+      showToast("Yerel haber kaynağına ulaşılamadı", "error");
+    } finally {
+      btnLocalNews.classList.remove("scanning");
+    }
+  }
+
+  function openFacebookSearch() {
+    const loc = LOCATIONS[locationSelect.value];
+    const terms = [];
+    if (loc && locationSelect.value !== "turkey" && locationSelect.value !== "none") {
+      terms.push(loc.name, normalizeTr(loc.name), `#${loc.name.replace(/\s+/g, "")}`);
+    }
+    // Facebook araması çok uzun OR listelerini güvenilir yorumlamıyor;
+    // ilk üç aktif kelimeyle açıp Facebook içindeki filtrelerle daraltıyoruz.
+    keywords.slice(0, 3).forEach((keyword) => terms.push(keyword));
+    const query = [...new Set(terms.filter(Boolean))].join(" ").trim();
+    if (!query) {
+      showToast("Önce il veya anahtar kelime seçin", "error");
+      return;
+    }
+    // Facebook'un özel /search/posts yolu hesap ve arayüz sürümüne göre
+    // yönlendirme yapabiliyor. Genel arama yolu daha kararlı; sonuç türü
+    // Facebook'un kendi filtrelerinden seçilebilir.
+    const url = `https://www.facebook.com/search/top/?q=${encodeURIComponent(query)}`;
+    chrome.tabs.create({ url });
+    showToast("Facebook araması açıldı — hesabınıza giriş yapmanız gerekebilir", "info");
+  }
+
+  function openFacebookSource() {
+    const url = facebookSourceUrl.value.trim();
+    if (!/^https:\/\/(www\.)?facebook\.com\//i.test(url)) {
+      showToast("Geçerli bir Facebook sayfa/grup bağlantısı girin", "error");
+      return;
+    }
+    chrome.tabs.create({ url });
+    showToast("Facebook kaynağı yeni sekmede açıldı", "info");
+  }
+
   // ── Chrome Storage (localStorage yerine chrome.storage.local) ──
   function loadState() {
     return new Promise((resolve) => {
@@ -239,6 +372,9 @@
             isDark = data.xfilter_theme === "dark";
             if (data.xfilter_location && locationSelect) locationSelect.value = data.xfilter_location;
             if (data.xfilter_radius && radiusSelect) radiusSelect.value = data.xfilter_radius;
+            else if (locationSelect && LOCATIONS[locationSelect.value]?.defaultRadius) {
+              radiusSelect.value = String(LOCATIONS[locationSelect.value].defaultRadius);
+            }
           } catch (e) {
             LOG("State yükleme hatası:", e);
           }
@@ -254,6 +390,9 @@
           if (savedLoc && locationSelect) locationSelect.value = savedLoc;
           const savedRadius = localStorage.getItem("xfilter_radius");
           if (savedRadius && radiusSelect) radiusSelect.value = savedRadius;
+          else if (locationSelect && LOCATIONS[locationSelect.value]?.defaultRadius) {
+            radiusSelect.value = String(LOCATIONS[locationSelect.value].defaultRadius);
+          }
         } catch {}
         resolve();
       }
@@ -301,11 +440,33 @@
     if (!loc) {
       locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Konum filtresi devre dışı`;
       radiusSelect.style.display = "none";
+    } else if (locKey === "turkey") {
+      locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Tüm Türkiye · konum sorgusu yok`;
+      radiusSelect.style.display = "none";
     } else {
-      const r = locKey === "turkey" ? loc.defaultRadius : radiusSelect.value;
-      locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> ${loc.name} - geocode:${loc.lat},${loc.lng},${r}km`;
-      radiusSelect.style.display = locKey === "turkey" ? "none" : "";
+      const r = getLocationRadius(locKey, loc);
+      locationInfo.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> ${loc.name} · il adı/hashtag araması · ${r} km referans yarıçap`;
+      radiusSelect.style.display = "";
     }
+  }
+
+  function getLocationRadius(locKey, loc) {
+    if (locKey === "turkey") return "1000";
+    const allowed = new Set(["25", "50", "100", "200", "500", "800"]);
+    const selected = String(radiusSelect?.value || "");
+    return allowed.has(selected) ? selected : String(loc?.defaultRadius || "50");
+  }
+
+  function buildLocationSearchClause(locKey, loc) {
+    if (!loc || locKey === "turkey" || locKey === "none") return "";
+    const plain = normalizeTr(loc.name);
+    const terms = [...new Set([
+      loc.name,
+      plain,
+      `#${loc.name.replace(/\s+/g, "")}`,
+      `#${plain.replace(/\s+/g, "")}`,
+    ])];
+    return terms.map((term) => term.startsWith("#") ? term : `"${term}"`).join(" OR ");
   }
 
   // ── İl Arama Filtresi ──
@@ -332,11 +493,14 @@
       }
     });
 
-    // Mevcut seçimi koru
+    // Mevcut seçimi koru. Arama metni eşleşmese bile kullanıcı seçimini
+    // kaybetmemeli; aksi halde bir sonraki aramada konum filtresi değişir.
     const hasCurrentValue = Array.from(locationSelect.options).some((o) => o.value === currentValue);
-    if (hasCurrentValue) {
-      locationSelect.value = currentValue;
+    if (!hasCurrentValue) {
+      const currentOption = allLocationOptions.find((o) => o.value === currentValue);
+      if (currentOption) locationSelect.insertBefore(currentOption.cloneNode(true), locationSelect.firstChild);
     }
+    locationSelect.value = currentValue;
 
     // Eğer tek şehir sonucu varsa otomatik seç
     const cityOptions = Array.from(locationSelect.options).filter((o) => o.value !== "turkey" && o.value !== "none");
@@ -369,6 +533,11 @@
     });
 
     btnExport.addEventListener("click", exportTweets);
+    btnLocalSearch.addEventListener("click", executeLocalSearch);
+    btnLocalNews.addEventListener("click", fetchLocalNews);
+    btnOpenFacebookSearch.addEventListener("click", openFacebookSearch);
+    btnOpenFacebookSource.addEventListener("click", openFacebookSource);
+    sourceFilter.addEventListener("change", () => filterAndRender());
     sortBy.addEventListener("change", () => filterAndRender());
 
     searchType.addEventListener("change", () => {
@@ -378,10 +547,15 @@
     });
 
     locationSelect.addEventListener("change", () => {
+      const loc = LOCATIONS[locationSelect.value];
+      if (loc?.defaultRadius && locationSelect.value !== "turkey") {
+        radiusSelect.value = String(loc.defaultRadius);
+      }
       updateLocationInfo();
       saveLocation();
       locationSearch.value = "";
       filterLocationOptions("");
+      renderTweets();
     });
 
     radiusSelect.addEventListener("change", () => {
@@ -509,7 +683,7 @@
 
     tweets.forEach((tweet) => {
       if (tweet && tweet.id && !existingIds.has(tweet.id)) {
-        allTweets.push(tweet);
+        allTweets.push({ ...tweet, sourceType: tweet.sourceType || "x" });
         existingIds.add(tweet.id);
         newCount++;
       }
@@ -527,10 +701,15 @@
   // ── Filtering & Sorting ──
   function filterAndRender() {
     const sort = sortBy.value;
+    const selectedSource = sourceFilter.value;
+
+    const sourceTweets = selectedSource === "all"
+      ? allTweets
+      : allTweets.filter((tweet) => (tweet.sourceType || "x") === selectedSource);
 
     // Anahtar kelime eşleşmesi olan tweetleri filtrele
     if (keywords.length > 0) {
-      filteredTweets = allTweets.filter((t) => {
+      filteredTweets = sourceTweets.filter((t) => {
         const text = t.text.toLowerCase();
         return keywords.some((kw) => {
           const kwLower = kw.toLowerCase();
@@ -547,7 +726,7 @@
         });
       });
     } else {
-      filteredTweets = [...allTweets];
+      filteredTweets = [...sourceTweets];
     }
 
     // Sıralama
@@ -582,10 +761,14 @@
 
   // ── Stats ──
   function updateStats() {
-    const total = allTweets.length;
+    const selectedSource = sourceFilter?.value || "all";
+    const visibleTweets = selectedSource === "all"
+      ? allTweets
+      : allTweets.filter((tweet) => (tweet.sourceType || "x") === selectedSource);
+    const total = visibleTweets.length;
     const matched =
       keywords.length > 0
-        ? allTweets.filter((t) =>
+        ? visibleTweets.filter((t) =>
             keywords.some((kw) => t.text.toLowerCase().includes(kw))
           ).length
         : total;
@@ -603,19 +786,50 @@
     if (filteredTweets.length === 0) {
       tweetList.innerHTML = "";
       emptyState.style.display = "";
-      return;
+    } else {
+      emptyState.style.display = "none";
+      renderTweetCollection(tweetList, filteredTweets);
     }
 
-    emptyState.style.display = "none";
+    const localTweets = getLocalTweets();
+    const loc = LOCATIONS[locationSelect.value];
+    if (loc && locationSelect.value !== "turkey" && locationSelect.value !== "none") {
+      localResultsSection.style.display = "";
+      localResultsTitle.textContent = `${loc.name} Yerel Akışı`;
+      localResultsCount.textContent = localTweets.length;
+      renderTweetCollection(localTweetList, localTweets);
+    } else {
+      localResultsSection.style.display = "none";
+      localTweetList.innerHTML = "";
+    }
+  }
 
-    tweetList.innerHTML = filteredTweets
-      .map((tweet) => buildTweetCard(tweet))
-      .join("");
+  function getLocalTweets() {
+    const loc = LOCATIONS[locationSelect.value];
+    const clause = buildLocationSearchClause(locationSelect.value, loc);
+    if (!clause) return [];
+    const terms = clause
+      .replace(/[()#"]/g, "")
+      .split(" OR ")
+      .map((term) => term.trim().toLowerCase())
+      .filter(Boolean);
+    return allTweets.filter((tweet) => {
+      const text = String(tweet.text || "").toLowerCase();
+      return terms.some((term) => text.includes(term));
+    });
+  }
 
-    tweetList.querySelectorAll(".tweet-card").forEach((card) => {
+  function renderTweetCollection(container, tweets) {
+    container.innerHTML = tweets.map((tweet) => buildTweetCard(tweet)).join("");
+
+    container.querySelectorAll(".tweet-card").forEach((card) => {
       card.addEventListener("click", () => {
         const tweetId = card.dataset.tweetId;
-        if (tweetId) {
+        const sourceType = card.dataset.sourceType || "x";
+        if (sourceType === "news") {
+          const url = card.querySelector(".tweet-ext-link")?.dataset.url;
+          if (url) chrome.tabs.create({ url });
+        } else if (tweetId) {
           chrome.runtime.sendMessage({ type: "HIGHLIGHT_TWEET", tweetId }).catch(() => {});
         }
       });
@@ -815,6 +1029,7 @@
     const highlightedText = highlightKeywords(tweet.text);
 
     const mediaBadges = [];
+    if (tweet.sourceType === "news") mediaBadges.push('<span class="tweet-media-badge badge-news">Haber</span>');
     if (tweet.hasImages) mediaBadges.push('<span class="tweet-media-badge badge-image">Resim</span>');
     if (tweet.hasVideo) mediaBadges.push('<span class="tweet-media-badge badge-video">Video</span>');
 
@@ -831,7 +1046,7 @@
         : "";
 
     return `
-      <div class="tweet-card" data-tweet-id="${escapeHtml(tweet.id)}">
+      <div class="tweet-card" data-tweet-id="${escapeHtml(tweet.id)}" data-source-type="${escapeHtml(tweet.sourceType || "x")}">
         <div class="tweet-header">
           ${avatar}
           <div class="tweet-user-info">
@@ -845,8 +1060,8 @@
           ${matchBadge}
         </div>
         ${mediaBadges.length > 0 ? `<div>${mediaBadges.join("")}</div>` : ""}
-        <div class="tweet-text">${highlightedText}</div>
         ${images}
+        <div class="tweet-text">${highlightedText}</div>
         <div class="tweet-stats">
           <span class="tweet-stat replies">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -912,6 +1127,7 @@
         hasImages: t.hasImages,
         hasVideo: t.hasVideo,
         isVerified: t.isVerified,
+        sourceType: t.sourceType || "x",
       })),
     };
 
